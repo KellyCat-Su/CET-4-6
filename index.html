@@ -411,7 +411,7 @@
       });
     }
 
-    // Built-in head words (Group 01 & Group 02 = 100 words) for List 01 and List 02;
+    // Built-in head words (Group 01 & Group 02 = 100 words, basic vocabulary) for each list;
     // external JSON provides Group 03+ (from word 101 onward).
     const BASE_LIST_01_HEAD = [
       ['evaluate', 'v.', '估值，评价'],
@@ -517,110 +517,108 @@
     ];
 
     const BASE_LIST_02_HEAD = [
-      ['altruistic', 'adj.', '无私的；利他的'],
-      ['bolster', 'v.', '支持；加强论点或结构'],
-      ['cogent', 'adj.', '有说服力的；令人信服的'],
-      ['dearth', 'n.', '缺乏；稀少'],
-      ['ephemeral', 'adj.', '短暂的；转瞬即逝的'],
-      ['fervent', 'adj.', '热烈的；满腔热情的'],
-      ['garner', 'v.', '获得；收集（信息或赞誉）'],
-      ['harbinger', 'n.', '先驱；预兆'],
-      ['incisive', 'adj.', '犀利的；一针见血的'],
-      ['juncture', 'n.', '关键时刻；连接点'],
-      ['kudos', 'n.', '赞誉；荣誉'],
-      ['laconic', 'adj.', '简明扼要的；寡言的'],
-      ['mundane', 'adj.', '平凡的；单调乏味的'],
-      ['nebulous', 'adj.', '模糊不清的；朦胧的'],
-      ['ostensible', 'adj.', '表面上的；佯装的'],
-      ['panacea', 'n.', '灵丹妙药；万全之策'],
-      ['quixotic', 'adj.', '不切实际的；空想的'],
-      ['recalcitrant', 'adj.', '桀骜不驯的；顽固不化的'],
-      ['sycophant', 'n.', '拍马屁的人；奉承者'],
-      ['tangible', 'adj.', '有形的；切实可感的'],
-      ['usurp', 'v.', '篡夺；侵占'],
-      ['veracity', 'n.', '真实性；诚实'],
-      ['warrant', 'v.', '使有必要；证明……正当'],
-      ['zenith', 'n.', '顶峰；全盛时期'],
-      ['acumen', 'n.', '敏锐；精明'],
-      ['burgeon', 'v.', '迅速成长；蓬勃发展'],
-      ['capricious', 'adj.', '反复无常的；善变的'],
-      ['diffident', 'adj.', '缺乏自信的；羞怯的'],
-      ['esoteric', 'adj.', '深奥的；只有少数人懂的'],
-      ['fallacy', 'n.', '谬论；错误信念'],
-      ['garrulous', 'adj.', '絮絮叨叨的；饶舌的'],
-      ['hegemony', 'n.', '霸权；支配地位'],
-      ['impetuous', 'adj.', '鲁莽的；冲动的'],
-      ['jovial', 'adj.', '快活的；友好的'],
-      ['knack', 'n.', '诀窍；本领'],
-      ['lethargic', 'adj.', '无精打采的；昏昏欲睡的'],
-      ['maverick', 'n.', '特立独行的人'],
-      ['nefarious', 'adj.', '邪恶的；穷凶极恶的'],
-      ['obdurate', 'adj.', '固执的；冷酷无情的'],
-      ['paradox', 'n.', '悖论；自相矛盾的话'],
-      ['quaint', 'adj.', '古雅有趣的；离奇迷人的'],
-      ['reticent', 'adj.', '沉默寡言的；缄默的'],
-      ['spurious', 'adj.', '伪造的；虚假的'],
-      ['tenuous', 'adj.', '纤弱的；站不住脚的'],
-      ['unequivocal', 'adj.', '明确的；不含糊的'],
-      ['vicarious', 'adj.', '间接感受到的；替代的'],
-      ['whimsical', 'adj.', '异想天开的；古怪有趣的'],
-      ['yoke', 'v.', '把……连接在一起；束缚'],
-      ['zealot', 'n.', '狂热分子；盲信者'],
-      ['aberration', 'n.', '反常现象；偏差'],
-      ['bellicose', 'adj.', '好战的；爱打架的'],
-      ['circumspect', 'adj.', '慎重的；小心翼翼的'],
-      ['disparage', 'v.', '贬低；轻视'],
-      ['ebullient', 'adj.', '热情洋溢的；兴高采烈的'],
-      ['fastidious', 'adj.', '挑剔的；一丝不苟的'],
-      ['grandiloquent', 'adj.', '夸夸其谈的；浮夸的'],
-      ['hubris', 'n.', '傲慢；狂妄自大'],
-      ['ignominious', 'adj.', '可耻的；不光彩的'],
-      ['juxtaposition', 'n.', '并列；并置对比'],
-      ['languid', 'adj.', '倦怠的；懒洋洋的'],
-      ['magnanimous', 'adj.', '宽宏大量的；大度的'],
-      ['nadir', 'n.', '最低点；低谷'],
-      ['oblivious', 'adj.', '未察觉的；不在意的'],
-      ['perspicacious', 'adj.', '有洞察力的；敏锐的'],
-      ['quintessential', 'adj.', '典型的；精髓的'],
-      ['rancor', 'n.', '怨恨；深仇'],
-      ['salient', 'adj.', '显著的；突出的'],
-      ['trepidation', 'n.', '恐惧；惶恐不安'],
-      ['unctuous', 'adj.', '油腔滑调的；虚情假意的'],
-      ['vociferous', 'adj.', '大声疾呼的；喧嚷的'],
-      ['wistful', 'adj.', '惆怅的；渴望的'],
-      ['xenophobia', 'n.', '仇外心理；排外'],
-      ['yen', 'n.', '渴望；热望'],
-      ['zephyr', 'n.', '和风；微风'],
-      ['acrimonious', 'adj.', '尖刻的；激烈的'],
-      ['bucolic', 'adj.', '乡村风光的；田园的'],
-      ['clandestine', 'adj.', '秘密的；暗中进行的'],
-      ['deleterious', 'adj.', '有害的；有毒的'],
-      ['enervate', 'v.', '使衰弱；使失去活力'],
-      ['fatuous', 'adj.', '愚蠢的；昏庸的'],
-      ['gregariousness', 'n.', '群居性；合群'],
-      ['hapless', 'adj.', '倒霉的；不幸的'],
-      ['immutable', 'adj.', '不可改变的；永恒的'],
-      ['jocular', 'adj.', '诙谐的；爱开玩笑的'],
-      ['kaleidoscopic', 'adj.', '千变万化的；五彩缤纷的'],
-      ['lugubrious', 'adj.', '悲哀的；阴郁的'],
-      ['myriad', 'n.', '无数；极大数量'],
-      ['nonchalant', 'adj.', '漠不关心的；若无其事的'],
-      ['obsequious', 'adj.', '谄媚的；奴颜婢膝的'],
-      ['pernicious', 'adj.', '有害的；恶性的'],
-      ['candid', 'adj.', '坦白的；率直的'],
-      ['diligent', 'adj.', '勤奋的；用功的'],
-      ['eloquent', 'adj.', '雄辩的；有说服力的'],
-      ['fortitude', 'n.', '刚毅；坚韧'],
-      ['gregarious', 'adj.', '合群的；爱交际的'],
-      ['harangue', 'n./v.', '长篇大论；慷慨陈词'],
-      ['impartial', 'adj.', '公正的；偏袒少的'],
-      ['judicious', 'adj.', '明智的；审慎的'],
-      ['kinetic', 'adj.', '运动的；动力学的'],
-      ['lucid', 'adj.', '清晰的；明白易懂的']
+      ['defect', 'n.', '缺点；瑕疵'],
+      ['flexible', 'adj.', '易弯曲的；灵活的'],
+      ['scent', 'n./v.', '香味；踪迹；嗅到'],
+      ['collide', 'v.', '碰撞；冲突'],
+      ['tragic', 'adj.', '悲惨的；悲剧的'],
+      ['erroneous', 'adj.', '错误的；不正确的'],
+      ['shuttle', 'n.', '航天飞机；梭子'],
+      ['participate', 'v.', '参加'],
+      ['advantage', 'n.', '优点；好处'],
+      ['exceptional', 'adj.', '杰出的；异常的'],
+      ['hinder', 'v.', '妨碍'],
+      ['hesitate', 'v.', '犹豫；不情愿'],
+      ['compromise', 'n./v.', '妥协'],
+      ['underlying', 'adj.', '含蓄的；潜在的'],
+      ['feedback', 'n.', '反馈'],
+      ['qualification', 'n.', '合格证书'],
+      ['variable', 'adj./n.', '易变的；变量'],
+      ['enthusiastic', 'adj.', '满腔热情的'],
+      ['precede', 'v.', '在……之前；先于'],
+      ['range', 'n./v.', '一系列；范围；距离'],
+      ['episode', 'n.', '一个事件；插曲'],
+      ['abuse', 'v./n.', '滥用；虐待；辱骂'],
+      ['condemn', 'v.', '谴责；宣判'],
+      ['appreciate', 'v.', '重视；欣赏'],
+      ['sculpture', 'n./v.', '雕刻；雕刻作品'],
+      ['weird', 'adj.', '古怪的；怪诞的'],
+      ['previous', 'adj.', '以前的'],
+      ['wander', 'v.', '漫游；走神'],
+      ['supervise', 'v.', '监督；管理'],
+      ['mortal', 'adj.', '致命的'],
+      ['explosive', 'adj./n.', '爆炸的；炸药'],
+      ['competence', 'n.', '能力；胜任'],
+      ['investigate', 'v.', '调查；研究'],
+      ['eliminate', 'v.', '排除；淘汰'],
+      ['migrate', 'v.', '迁移'],
+      ['reckless', 'adj.', '鲁莽的'],
+      ['penalty', 'n.', '处罚；罚金'],
+      ['impose', 'v.', '把……强加于'],
+      ['accomplish', 'v.', '完成；实现'],
+      ['sponsor', 'n./v.', '发起者；赞助者'],
+      ['tumble', 'v.', '跌倒；暴跌'],
+      ['uphold', 'v.', '支持；维护'],
+      ['propel', 'v.', '推动；驱使'],
+      ['descent', 'n.', '下降；斜坡'],
+      ['drawback', 'n.', '缺点；不利条件'],
+      ['illuminate', 'v.', '照明；阐明'],
+      ['adhere', 'v.', '黏附；遵守；坚持'],
+      ['indicative', 'adj.', '象征的'],
+      ['reckon', 'v.', '认为；考虑到'],
+      ['redundant', 'adj.', '多余的'],
+      ['dominate', 'v.', '支配'],
+      ['reverse', 'v./adj.', '撤销反转；反面的'],
+      ['proportion', 'n.', '比例；部分'],
+      ['calculate', 'v.', '计算；估计'],
+      ['identical', 'adj.', '相同的'],
+      ['innovation', 'n.', '改革；创新'],
+      ['intrigued', 'adj.', '好奇的；被迷住的'],
+      ['epidemic', 'adj./n.', '流行病'],
+      ['encounter', 'v./n.', '遇到；遭遇'],
+      ['accelerate', 'v.', '（使）加快'],
+      ['energetic', 'adj.', '精力充沛的'],
+      ['heighten', 'v.', '（使）提高；加强'],
+      ['passive', 'adj.', '被动的；消极的'],
+      ['consumption', 'n.', '消耗量；消耗'],
+      ['bald', 'adj.', '秃的；磨光的'],
+      ['spill', 'v.', '（使）溢出；（使）洒落'],
+      ['calorie', 'n.', '卡（路里）'],
+      ['doubtful', 'adj.', '难以预测的；可疑的'],
+      ['prevalent', 'adj.', '流行的；普遍的'],
+      ['appeal', 'n./v.', '恳求；吸引力；上诉'],
+      ['dump', 'v./n.', '倾倒；丢弃；垃圾场'],
+      ['yell', 'v./n.', '叫喊'],
+      ['saying', 'n.', '谚语'],
+      ['forecast', 'n./v.', '预测'],
+      ['brew', 'v./n.', '酿造；冲泡；茶；咖啡'],
+      ['circulation', 'n.', '循环；流通'],
+      ['perceive', 'v.', '感知；认识到'],
+      ['appearance', 'n.', '出现；外表'],
+      ['export', 'n./v.', '出口（物）；出口'],
+      ['transfer', 'v./n.', '转移；调动；转学'],
+      ['genetic', 'adj.', '遗传（学）的'],
+      ['offspring', 'n.', '后代'],
+      ['distribute', 'v.', '分布；发散'],
+      ['accompany', 'v.', '陪伴；伴随'],
+      ['persist', 'v.', '坚持不懈；持续'],
+      ['differentiate', 'v.', '区别；使不同'],
+      ['perspective', 'n.', '视角；透视图'],
+      ['fabricate', 'v.', '捏造；制造'],
+      ['abundance', 'n.', '大量；充足'],
+      ['batch', 'n.', '一批；一群；一批生产量'],
+      ['elapse', 'v.', '（时间）流逝'],
+      ['seal', 'n.', '封条；图章；海豹'],
+      ['mature', 'adj.', '成熟的；成年人的'],
+      ['combination', 'n.', '结合（体）'],
+      ['lean', 'v./adj./n.', '倾斜；靠；瘦的；瘦肉'],
+      ['incline', 'v./n.', '（使）倾斜；斜坡'],
+      ['index', 'n./v.', '索引；指数；为……编索引'],
+      ['nutrition', 'n.', '营养'],
+      ['constant', 'adj.', '持续不断的'],
+      ['regardless', 'adv.', '不管怎样']
     ];
 
-    // Built-in head words (Group 01 & Group 02 = 100 words) for List 03 and List 04;
-    // external JSON provides Group 03+ (from word 101 onward).
     const BASE_LIST_03_HEAD = [
       ['peril', 'n.', '危险'],
       ['experienced', 'adj.', '有经验的；熟练的'],
@@ -725,106 +723,106 @@
     ];
 
     const BASE_LIST_04_HEAD = [
-      ['abate', 'v.', '减轻；减弱；减少'],
-      ['abdicate', 'v.', '退位；放弃（职责或权力）'],
-      ['abhor', 'v.', '憎恶；痛恨'],
-      ['abridge', 'v.', '删节；缩短'],
-      ['absolve', 'v.', '赦免；免除（责任）'],
-      ['abstain', 'v.', '戒除；弃权'],
-      ['accentuate', 'v.', '强调；突出'],
-      ['acclaim', 'v./n.', '称赞；赞誉'],
-      ['accolade', 'n.', '荣誉；赞美'],
-      ['accost', 'v.', '搭讪；上前攀谈'],
-      ['accretion', 'n.', '堆积；自然增加'],
-      ['adamant', 'adj.', '坚决的；固执的'],
-      ['admonish', 'v.', '告诫；责备'],
-      ['adroit', 'adj.', '灵巧的；机敏的'],
-      ['adulation', 'n.', '奉承；谄媚'],
-      ['adversary', 'n.', '对手；敌手'],
-      ['affable', 'adj.', '和蔼可亲的；友善的'],
-      ['affinity', 'n.', '密切关系；喜好'],
-      ['affluent', 'adj.', '富裕的；丰富的'],
-      ['aggrandize', 'v.', '扩大；夸大'],
-      ['aghast', 'adj.', '惊骇的；吓呆的'],
-      ['alacrity', 'n.', '敏捷；欣然同意'],
-      ['allegory', 'n.', '寓言；讽喻'],
-      ['alleviate', 'v.', '减轻；缓和'],
-      ['allude', 'v.', '暗指；间接提到'],
-      ['aloof', 'adj.', '冷漠的；疏离的'],
-      ['amalgamate', 'v.', '合并；混合'],
-      ['ameliorate', 'v.', '改善；改良'],
-      ['amenable', 'adj.', '顺从的；经得起检验的'],
-      ['amiable', 'adj.', '和蔼可亲的；友好的'],
-      ['anachronism', 'n.', '时代错误；过时的事物'],
-      ['anarchy', 'n.', '无政府状态；混乱'],
-      ['animosity', 'n.', '仇恨；敌意'],
-      ['annul', 'v.', '废除；取消'],
-      ['anomaly', 'n.', '异常；反常现象'],
-      ['antagonize', 'v.', '使敌对；激怒'],
-      ['antidote', 'n.', '解毒剂；矫正方法'],
-      ['antipathy', 'n.', '反感；厌恶'],
-      ['apathy', 'n.', '冷漠；无兴趣'],
-      ['appease', 'v.', '安抚；平息'],
-      ['apprehensive', 'adj.', '忧虑的；担心的'],
-      ['apprise', 'v.', '通知；告知'],
-      ['approbation', 'n.', '认可；赞许'],
-      ['arduous', 'adj.', '艰巨的；费力的'],
-      ['arid', 'adj.', '干旱的；枯燥的'],
-      ['ascetic', 'adj./n.', '苦行的；禁欲主义者'],
-      ['asperity', 'n.', '严酷；粗暴'],
-      ['assiduous', 'adj.', '勤勉的；刻苦的'],
-      ['assuage', 'v.', '缓和；平息'],
-      ['astute', 'adj.', '精明的；敏锐的'],
-      ['atrophy', 'v./n.', '萎缩；衰退'],
-      ['audacious', 'adj.', '大胆的；鲁莽的'],
-      ['augment', 'v.', '增加；扩大'],
-      ['auspicious', 'adj.', '吉利的；有利的'],
-      ['austere', 'adj.', '简朴的；严峻的'],
-      ['avarice', 'n.', '贪婪；贪财'],
-      ['aversion', 'n.', '厌恶；反感'],
-      ['banal', 'adj.', '陈腐的；平庸的'],
-      ['benevolent', 'adj.', '仁慈的；慈善的'],
-      ['bequeath', 'v.', '遗赠；传下'],
-      ['berate', 'v.', '严厉斥责'],
-      ['blatant', 'adj.', '公然的；喧嚣的'],
-      ['bleak', 'adj.', '荒凉的；暗淡的'],
-      ['blight', 'n./v.', '枯萎病；破坏'],
-      ['boisterous', 'adj.', '喧闹的；欢腾的'],
-      ['bombastic', 'adj.', '夸夸其谈的；浮夸的'],
-      ['boon', 'n.', '恩惠；福利'],
-      ['brevity', 'n.', '简短；简洁'],
-      ['buoyant', 'adj.', '有浮力的；乐观向上的'],
-      ['buttress', 'v./n.', '支持；扶壁'],
-      ['cacophony', 'n.', '刺耳的嘈杂声'],
-      ['cajole', 'v.', '哄骗；劝诱'],
-      ['callous', 'adj.', '无情的；冷漠的'],
-      ['calumny', 'n.', '诽谤；中伤'],
-      ['candor', 'n.', '坦率；直爽'],
-      ['capitulate', 'v.', '屈服；投降'],
-      ['castigate', 'v.', '严厉批评；惩罚'],
-      ['caustic', 'adj.', '刻薄的；腐蚀性的'],
-      ['censure', 'v./n.', '指责；谴责'],
-      ['chagrin', 'n.', '懊恼；失望'],
-      ['charlatan', 'n.', '骗子；江湖郎中'],
-      ['chastise', 'v.', '严惩；斥责'],
-      ['chicanery', 'n.', '欺骗；诡计'],
-      ['choleric', 'adj.', '易怒的；暴躁的'],
-      ['circumlocution', 'n.', '迂回的说法；遁词'],
-      ['circumvent', 'v.', '规避；绕过'],
-      ['clairvoyant', 'adj./n.', '有洞察力的；预言者'],
-      ['clemency', 'n.', '仁慈；宽厚'],
-      ['coalesce', 'v.', '联合；合并'],
-      ['coerce', 'v.', '强迫；胁迫'],
-      ['cognizant', 'adj.', '意识到的；认知的'],
-      ['complacent', 'adj.', '自满的；得意的'],
-      ['compliant', 'adj.', '顺从的；服从的'],
-      ['complicity', 'n.', '共谋；同谋'],
-      ['conciliatory', 'adj.', '安抚的；调解的'],
-      ['conflagration', 'n.', '大火；大灾难'],
-      ['conjecture', 'n./v.', '推测；猜想'],
-      ['connive', 'v.', '默许；纵容；勾结'],
-      ['connoisseur', 'n.', '鉴赏家；行家'],
-      ['contrite', 'adj.', '悔恨的；痛悔的']
+      ['forehead', 'n.', '前额'],
+      ['finger', 'n./v.', '手指；告发，拨弄'],
+      ['nerve', 'v./n.', '神经，勇气'],
+      ['applaud', 'v.', '鼓掌，称赞'],
+      ['bless', 'v.', '祝福'],
+      ['admire', 'v.', '仰慕，赞赏'],
+      ['astonish', 'v.', '使吃惊'],
+      ['awe', 'v./n.', '使敬畏；敬畏'],
+      ['assure', 'v.', '确保，向...保证'],
+      ['attain', 'v.', '获得，达到'],
+      ['betray', 'v.', '背叛，泄露'],
+      ['deceive', 'v.', '欺骗'],
+      ['stare', 'v.', '凝视，盯'],
+      ['glimpse', 'v./n.', '瞥见；一瞥'],
+      ['dictate', 'v.', '口述，支配，命令'],
+      ['complain', 'v.', '抱怨'],
+      ['claim', 'v./n.', '声称；声明，索赔'],
+      ['swallow', 'v.', '吞下，吞没'],
+      ['undo', 'v.', '解开，消除'],
+      ['bind', 'v.', '捆绑；窘境'],
+      ['drag', 'v.', '拖，拉，拽；缓慢费力地移动'],
+      ['squeeze', 'v.', '挤压'],
+      ['wipe', 'v.', '擦拭，抹掉'],
+      ['fetch', 'v.', '取来；售得，卖得'],
+      ['bend', 'v./n.', '弯曲；拐弯'],
+      ['raise', 'v.', '举起，提升，筹款，抚养'],
+      ['chase', 'v.', '追求，追赶'],
+      ['flee', 'v.', '逃离，逃跑'],
+      ['bargain', 'v./n.', '讨价还价；交易，便宜货'],
+      ['delete', 'v.', '删除'],
+      ['hijack', 'v.', '劫持'],
+      ['adjust', 'v.', '调整'],
+      ['immigrant', 'n.', '移民，移居'],
+      ['adopt', 'v.', '收养，领养'],
+      ['adapt', 'v.', '适应'],
+      ['adept', 'adj.', '熟练的，擅长的'],
+      ['attach', 'v.', '固定；附上，认为有重要性'],
+      ['approve', 'v.', '认可；同意'],
+      ['disapprove', 'v.', '不赞成，反对'],
+      ['object', 'v./n.', '反对；物体，目标'],
+      ['depart', 'v.', '离开，离职'],
+      ['disguise', 'v./n.', '伪装，假装'],
+      ['enquire', 'v.', '询问，调查'],
+      ['exhaust', 'v.', '耗尽，使筋疲力尽'],
+      ['expend', 'v.', '花费'],
+      ['foresee', 'v.', '预料，预知'],
+      ['hesitate', 'v.', '犹豫'],
+      ['rob', 'v.', '抢劫'],
+      ['spare', 'adj.', '备用的，闲置的'],
+      ['condemn', 'v.', '谴责'],
+      ['pretend', 'v.', '假装'],
+      ['abandon', 'v.', '放弃，抛弃'],
+      ['achieve', 'v.', '达到，完成'],
+      ['acquire', 'v.', '获得，得到'],
+      ['afford', 'v.', '承担得起'],
+      ['apply', 'v.', '应用，申请'],
+      ['consider', 'v.', '仔细考虑，认为'],
+      ['contribute', 'v.', '捐助；造成'],
+      ['debate', 'v./n.', '辩论，讨论'],
+      ['design', 'v.', '设计，制定'],
+      ['expect', 'v.', '预期'],
+      ['feed', 'v.', '喂养'],
+      ['mysterious', 'adj.', '神秘的'],
+      ['myth', 'n.', '神话'],
+      ['hate', 'v.', '憎恶，讨厌'],
+      ['hide', 'v.', '隐藏'],
+      ['ignore', 'v.', '忽视，不予理睬'],
+      ['insist', 'v.', '坚持，坚决要求'],
+      ['interrupt', 'v.', '打断，打扰'],
+      ['introduce', 'v.', '介绍，引进'],
+      ['obtain', 'v.', '获得'],
+      ['obey', 'v.', '服从，遵从'],
+      ['oppose', 'v.', '反对'],
+      ['repair', 'v.', '修理，修补'],
+      ['repeat', 'v.', '重复'],
+      ['seek', 'v.', '寻找'],
+      ['share', 'n./v.', '股份；分享'],
+      ['solve', 'v.', '解决，处理'],
+      ['suppose', 'v.', '假定，假设'],
+      ['wander', 'v.', '漫步，漫游'],
+      ['wonder', 'v./n.', '想知道；惊讶，奇迹'],
+      ['waste', 'v./n.', '浪费；浪费，垃圾'],
+      ['doubt', 'v.', '怀疑，不确定'],
+      ['count', 'v./n.', '数数；总数'],
+      ['delight', 'v./n.', '使高兴；高兴'],
+      ['welfare', 'n.', '幸福，福利'],
+      ['satisfy', 'v.', '使满意'],
+      ['ashamed', 'adj.', '惭愧的，羞耻的'],
+      ['sympathy', 'n.', '同情，赞同'],
+      ['anxious', 'adj.', '焦虑的，急切的'],
+      ['despair', 'v./n.', '绝望'],
+      ['dull', 'adj.', '无聊的，迟钝的'],
+      ['weird', 'adj.', '奇怪的'],
+      ['factor', 'n.', '因素'],
+      ['basis', 'n.', '基础'],
+      ['annoy', 'v.', '使恼怒，使生气'],
+      ['afraid', 'adj.', '害怕的，担心的'],
+      ['sincere', 'adj.', '真诚的，诚实的'],
+      ['diligent', 'adj.', '勤勉的，勤劳的'],
+      ['humble', 'adj.', '谦逊的，卑微']
     ];
 
     const BUILTIN_HEAD_BY_LIST = [
@@ -844,26 +842,10 @@
     }
 
     const VOCABULARY_LISTS = [
-      {
-        id: 'list_01',
-        sliderLabel: 'List 01',
-        baseEntries: mergeHeadWithExternal(BASE_LIST_01_HEAD, BASE_LIST_01_HEAD, externalListsCache[0])
-      },
-      {
-        id: 'list_02',
-        sliderLabel: 'List 02',
-        baseEntries: mergeHeadWithExternal(BASE_LIST_02_HEAD, BASE_LIST_02_HEAD, externalListsCache[1])
-      },
-      {
-        id: 'list_03',
-        sliderLabel: 'List 03',
-        baseEntries: mergeHeadWithExternal(BASE_LIST_03_HEAD, BASE_LIST_03_HEAD, externalListsCache[2])
-      },
-      {
-        id: 'list_04',
-        sliderLabel: 'List 04',
-        baseEntries: mergeHeadWithExternal(BASE_LIST_04_HEAD, BASE_LIST_04_HEAD, externalListsCache[3])
-      }
+      { id: 'list_01', sliderLabel: 'List 01' },
+      { id: 'list_02', sliderLabel: 'List 02' },
+      { id: 'list_03', sliderLabel: 'List 03' },
+      { id: 'list_04', sliderLabel: 'List 04' }
     ];
 
     function getListByIndex(index) {
@@ -1001,6 +983,61 @@
       return appState.listProgressMap[activeList.id];
     }
 
+    function getInitialLetter(word) {
+      const ch = String((word && word.term) || '').trim().charAt(0).toLowerCase();
+      return ch || '#';
+    }
+
+    // Spread words across distinct starting letters so rounds avoid clustering on a single initial.
+    function selectWithInitialLetterSpread(candidates, desiredCount, initialLetterCounts = new Map()) {
+      if (!Array.isArray(candidates) || candidates.length === 0 || desiredCount <= 0) {
+        return [];
+      }
+
+      const pool = shuffleArray(candidates);
+      const picked = [];
+      const counts = new Map(initialLetterCounts);
+      const maxPerLetter = Math.max(2, Math.ceil(desiredCount / 4));
+
+      while (picked.length < desiredCount && pool.length > 0) {
+        let bestIdx = -1;
+        let bestScore = Infinity;
+
+        for (let i = 0; i < pool.length; i++) {
+          const letter = getInitialLetter(pool[i]);
+          const currentCount = counts.get(letter) || 0;
+          if (currentCount >= maxPerLetter) continue;
+          const jitter = Math.random() * 0.35;
+          const score = currentCount + jitter;
+          if (score < bestScore) {
+            bestScore = score;
+            bestIdx = i;
+          }
+        }
+
+        if (bestIdx === -1) {
+          for (let i = 0; i < pool.length; i++) {
+            const letter = getInitialLetter(pool[i]);
+            const currentCount = counts.get(letter) || 0;
+            const jitter = Math.random() * 0.35;
+            const score = currentCount + jitter;
+            if (score < bestScore) {
+              bestScore = score;
+              bestIdx = i;
+            }
+          }
+        }
+
+        if (bestIdx === -1) break;
+        const [chosen] = pool.splice(bestIdx, 1);
+        const letter = getInitialLetter(chosen);
+        counts.set(letter, (counts.get(letter) || 0) + 1);
+        picked.push(chosen);
+      }
+
+      return picked;
+    }
+
     function pickRoundWordIds(wordsPool, groupFilter, masteredIds, priorityReviewMap = {}, targetRound = 1) {
       const masteredSet = new Set(masteredIds);
       const filteredPool = groupFilter === 'ALL'
@@ -1009,8 +1046,9 @@
 
       const sourcePool = filteredPool.length > 0 ? filteredPool : [...wordsPool];
       const poolById = new Map(sourcePool.map((w) => [w.id, w]));
+      const targetCount = Math.min(WORDS_PER_ROUND, sourcePool.length);
 
-      const duePriorityWords = shuffleArray(
+      const duePriorityRaw = shuffleArray(
         Object.entries(priorityReviewMap || {})
           .filter(([wordId, dueRound]) => {
             if (!poolById.has(wordId) || masteredSet.has(wordId)) return false;
@@ -1020,16 +1058,43 @@
           .filter(Boolean)
       );
 
-      const priorityIdSet = new Set(duePriorityWords.map((w) => w.id));
-      const otherUnmastered = shuffleArray(
-        sourcePool.filter((w) => !masteredSet.has(w.id) && !priorityIdSet.has(w.id))
+      const letterCounts = new Map();
+      const duePriorityWords = selectWithInitialLetterSpread(
+        duePriorityRaw,
+        Math.min(targetCount, duePriorityRaw.length),
+        letterCounts
       );
-      const mastered = shuffleArray(
-        sourcePool.filter((w) => masteredSet.has(w.id) && !priorityIdSet.has(w.id))
+      duePriorityWords.forEach((w) => {
+        const ch = getInitialLetter(w);
+        letterCounts.set(ch, (letterCounts.get(ch) || 0) + 1);
+      });
+
+      const priorityIdSet = new Set(duePriorityWords.map((w) => w.id));
+      const otherUnmastered = sourcePool.filter((w) => !masteredSet.has(w.id) && !priorityIdSet.has(w.id));
+      const pickedUnmastered = selectWithInitialLetterSpread(
+        otherUnmastered,
+        Math.max(0, targetCount - duePriorityWords.length),
+        letterCounts
+      );
+      pickedUnmastered.forEach((w) => {
+        const ch = getInitialLetter(w);
+        letterCounts.set(ch, (letterCounts.get(ch) || 0) + 1);
+      });
+
+      const alreadyPickedSet = new Set([
+        ...duePriorityWords.map((w) => w.id),
+        ...pickedUnmastered.map((w) => w.id)
+      ]);
+      const masteredFallback = sourcePool.filter((w) => !alreadyPickedSet.has(w.id));
+      const pickedMastered = selectWithInitialLetterSpread(
+        masteredFallback,
+        Math.max(0, targetCount - duePriorityWords.length - pickedUnmastered.length),
+        letterCounts
       );
 
-      const combined = [...duePriorityWords, ...otherUnmastered, ...mastered];
-      const roundIds = combined.slice(0, Math.min(WORDS_PER_ROUND, combined.length)).map((w) => w.id);
+      const combined = [...duePriorityWords, ...pickedUnmastered, ...pickedMastered];
+      const roundIds = combined.slice(0, targetCount).map((w) => w.id);
+
       if (roundIds.length > 1 && duePriorityWords.length > 0) {
         const dueIdSet = new Set(duePriorityWords.map((w) => w.id));
         if (dueIdSet.has(roundIds[0])) {
