@@ -339,14 +339,6 @@
       <div class="px-4 py-2.5 sm:px-6 sm:py-3 md:px-7 md:py-3.5 bg-[var(--bg-card)] border-t border-[var(--border-soft)] flex items-center justify-between gap-3 shrink-0">
         <div class="flex items-center gap-2.5 min-w-0">
           <div id="modalMatchStatus" class="text-xs sm:text-[13px] font-medium text-[var(--text-muted)] truncate"></div>
-          <button
-            id="testTwoPairsBtn"
-            type="button"
-            onclick="leaveTwoPairsForTest()"
-            class="hidden px-2.5 py-1 rounded-lg text-[11px] font-semibold subtle-surface hover:brightness-95 transition cursor-pointer shrink-0"
-          >
-            剩2组
-          </button>
         </div>
         <div id="modalFooterActions" class="ml-auto flex items-center gap-2 shrink-0">
           <button
@@ -525,109 +517,36 @@
     ];
 
     const BASE_LIST_02_HEAD = [
-      ['defect', 'n.', '缺点；瑕疵'],
-      ['flexible', 'adj.', '易弯曲的；灵活的'],
-      ['scent', 'n./v.', '香味；踪迹；嗅到'],
-      ['collide', 'v.', '碰撞；冲突'],
-      ['tragic', 'adj.', '悲惨的；悲剧的'],
-      ['erroneous', 'adj.', '错误的；不正确的'],
-      ['shuttle', 'n.', '航天飞机；梭子'],
-      ['participate', 'v.', '参加'],
-      ['advantage', 'n.', '优点；好处'],
-      ['exceptional', 'adj.', '杰出的；异常的'],
-      ['hinder', 'v.', '妨碍'],
-      ['hesitate', 'v.', '犹豫；不情愿'],
-      ['compromise', 'n./v.', '妥协'],
-      ['underlying', 'adj.', '含蓄的；潜在的'],
-      ['feedback', 'n.', '反馈'],
-      ['qualification', 'n.', '合格证书'],
-      ['variable', 'adj./n.', '易变的；变量'],
-      ['enthusiastic', 'adj.', '满腔热情的'],
-      ['precede', 'v.', '在……之前；先于'],
-      ['range', 'n./v.', '一系列；范围；距离'],
-      ['episode', 'n.', '一个事件；插曲'],
-      ['abuse', 'v./n.', '滥用；虐待；辱骂'],
-      ['condemn', 'v.', '谴责；宣判'],
-      ['appreciate', 'v.', '重视；欣赏'],
-      ['sculpture', 'n./v.', '雕刻；雕刻作品'],
-      ['weird', 'adj.', '古怪的；怪诞的'],
-      ['previous', 'adj.', '以前的'],
-      ['wander', 'v.', '漫游；走神'],
-      ['supervise', 'v.', '监督；管理'],
-      ['mortal', 'adj.', '致命的'],
-      ['explosive', 'adj./n.', '爆炸的；炸药'],
-      ['competence', 'n.', '能力；胜任'],
-      ['investigate', 'v.', '调查；研究'],
-      ['eliminate', 'v.', '排除；淘汰'],
-      ['migrate', 'v.', '迁移'],
-      ['reckless', 'adj.', '鲁莽的'],
-      ['penalty', 'n.', '处罚；罚金'],
-      ['impose', 'v.', '把……强加于'],
-      ['accomplish', 'v.', '完成；实现'],
-      ['sponsor', 'n./v.', '发起者；赞助者'],
-      ['tumble', 'v.', '跌倒；暴跌'],
-      ['uphold', 'v.', '支持；维护'],
-      ['propel', 'v.', '推动；驱使'],
-      ['descent', 'n.', '下降；斜坡'],
-      ['drawback', 'n.', '缺点；不利条件'],
-      ['illuminate', 'v.', '照明；阐明'],
-      ['adhere', 'v.', '黏附；遵守；坚持'],
-      ['indicative', 'adj.', '象征的'],
-      ['reckon', 'v.', '认为；考虑到'],
-      ['redundant', 'adj.', '多余的'],
-      ['dominate', 'v.', '支配'],
-      ['reverse', 'v./adj.', '撤销反转；反面的'],
-      ['proportion', 'n.', '比例；部分'],
-      ['calculate', 'v.', '计算；估计'],
-      ['identical', 'adj.', '相同的'],
-      ['innovation', 'n.', '改革；创新'],
-      ['intrigued', 'adj.', '好奇的；被迷住的'],
-      ['epidemic', 'adj./n.', '流行病'],
-      ['encounter', 'v./n.', '遇到；遭遇'],
-      ['accelerate', 'v.', '（使）加快'],
-      ['energetic', 'adj.', '精力充沛的'],
-      ['heighten', 'v.', '（使）提高；加强'],
-      ['passive', 'adj.', '被动的；消极的'],
-      ['consumption', 'n.', '消耗量；消耗'],
-      ['bald', 'adj.', '秃的；磨光的'],
-      ['spill', 'v.', '（使）溢出；（使）洒落'],
-      ['calorie', 'n.', '卡（路里）'],
-      ['doubtful', 'adj.', '难以预测的；可疑的'],
-      ['prevalent', 'adj.', '流行的；普遍的'],
-      ['appeal', 'n./v.', '恳求；吸引力；上诉'],
-      ['dump', 'v./n.', '倾倒；丢弃；垃圾场'],
-      ['yell', 'v./n.', '叫喊'],
-      ['saying', 'n.', '谚语'],
-      ['forecast', 'n./v.', '预测'],
-      ['brew', 'v./n.', '酿造；冲泡；茶；咖啡'],
-      ['circulation', 'n.', '循环；流通'],
-      ['perceive', 'v.', '感知；认识到'],
-      ['appearance', 'n.', '出现；外表'],
-      ['export', 'n./v.', '出口（物）；出口'],
-      ['transfer', 'v./n.', '转移；调动；转学'],
-      ['genetic', 'adj.', '遗传（学）的'],
-      ['offspring', 'n.', '后代'],
-      ['distribute', 'v.', '分布；发散'],
-      ['accompany', 'v.', '陪伴；伴随'],
-      ['persist', 'v.', '坚持不懈；持续'],
-      ['differentiate', 'v.', '区别；使不同'],
-      ['perspective', 'n.', '视角；透视图'],
-      ['fabricate', 'v.', '捏造；制造'],
-      ['abundance', 'n.', '大量；充足'],
-      ['batch', 'n.', '一批；一群；一批生产量'],
-      ['elapse', 'v.', '（时间）流逝'],
-      ['seal', 'n.', '封条；图章；海豹'],
-      ['mature', 'adj.', '成熟的；成年人的'],
-      ['combination', 'n.', '结合（体）'],
-      ['lean', 'v./adj./n.', '倾斜；靠；瘦的；瘦肉'],
-      ['incline', 'v./n.', '（使）倾斜；斜坡'],
-      ['index', 'n./v.', '索引；指数；为……编索引'],
-      ['nutrition', 'n.', '营养'],
-      ['constant', 'adj.', '持续不断的'],
-      ['regardless', 'adv.', '不管怎样']
-    ];
-
-    const BASE_LIST_03_ENTRIES = [
+      ['altruistic', 'adj.', '无私的；利他的'],
+      ['bolster', 'v.', '支持；加强论点或结构'],
+      ['cogent', 'adj.', '有说服力的；令人信服的'],
+      ['dearth', 'n.', '缺乏；稀少'],
+      ['ephemeral', 'adj.', '短暂的；转瞬即逝的'],
+      ['fervent', 'adj.', '热烈的；满腔热情的'],
+      ['garner', 'v.', '获得；收集（信息或赞誉）'],
+      ['harbinger', 'n.', '先驱；预兆'],
+      ['incisive', 'adj.', '犀利的；一针见血的'],
+      ['juncture', 'n.', '关键时刻；连接点'],
+      ['kudos', 'n.', '赞誉；荣誉'],
+      ['laconic', 'adj.', '简明扼要的；寡言的'],
+      ['mundane', 'adj.', '平凡的；单调乏味的'],
+      ['nebulous', 'adj.', '模糊不清的；朦胧的'],
+      ['ostensible', 'adj.', '表面上的；佯装的'],
+      ['panacea', 'n.', '灵丹妙药；万全之策'],
+      ['quixotic', 'adj.', '不切实际的；空想的'],
+      ['recalcitrant', 'adj.', '桀骜不驯的；顽固不化的'],
+      ['sycophant', 'n.', '拍马屁的人；奉承者'],
+      ['tangible', 'adj.', '有形的；切实可感的'],
+      ['usurp', 'v.', '篡夺；侵占'],
+      ['veracity', 'n.', '真实性；诚实'],
+      ['warrant', 'v.', '使有必要；证明……正当'],
+      ['zenith', 'n.', '顶峰；全盛时期'],
+      ['acumen', 'n.', '敏锐；精明'],
+      ['burgeon', 'v.', '迅速成长；蓬勃发展'],
+      ['capricious', 'adj.', '反复无常的；善变的'],
+      ['diffident', 'adj.', '缺乏自信的；羞怯的'],
+      ['esoteric', 'adj.', '深奥的；只有少数人懂的'],
+      ['fallacy', 'n.', '谬论；错误信念'],
       ['garrulous', 'adj.', '絮絮叨叨的；饶舌的'],
       ['hegemony', 'n.', '霸权；支配地位'],
       ['impetuous', 'adj.', '鲁莽的；冲动的'],
@@ -657,10 +576,7 @@
       ['hubris', 'n.', '傲慢；狂妄自大'],
       ['ignominious', 'adj.', '可耻的；不光彩的'],
       ['juxtaposition', 'n.', '并列；并置对比'],
-      ['languid', 'adj.', '倦怠的；懒洋洋的']
-    ];
-
-    const BASE_LIST_04_ENTRIES = [
+      ['languid', 'adj.', '倦怠的；懒洋洋的'],
       ['magnanimous', 'adj.', '宽宏大量的；大度的'],
       ['nadir', 'n.', '最低点；低谷'],
       ['oblivious', 'adj.', '未察觉的；不在意的'],
@@ -690,11 +606,234 @@
       ['myriad', 'n.', '无数；极大数量'],
       ['nonchalant', 'adj.', '漠不关心的；若无其事的'],
       ['obsequious', 'adj.', '谄媚的；奴颜婢膝的'],
-      ['pernicious', 'adj.', '有害的；恶性的']
+      ['pernicious', 'adj.', '有害的；恶性的'],
+      ['candid', 'adj.', '坦白的；率直的'],
+      ['diligent', 'adj.', '勤奋的；用功的'],
+      ['eloquent', 'adj.', '雄辩的；有说服力的'],
+      ['fortitude', 'n.', '刚毅；坚韧'],
+      ['gregarious', 'adj.', '合群的；爱交际的'],
+      ['harangue', 'n./v.', '长篇大论；慷慨陈词'],
+      ['impartial', 'adj.', '公正的；偏袒少的'],
+      ['judicious', 'adj.', '明智的；审慎的'],
+      ['kinetic', 'adj.', '运动的；动力学的'],
+      ['lucid', 'adj.', '清晰的；明白易懂的']
     ];
 
-    // Group 1 & Group 2 (first 100 words) stay in code; JSON words for List 01 & List 02
-    // attach right after word 100 so they start at Group 3 (Words 101 - 150).
+    // Built-in head words (Group 01 & Group 02 = 100 words) for List 03 and List 04;
+    // external JSON provides Group 03+ (from word 101 onward).
+    const BASE_LIST_03_HEAD = [
+      ['abundant', 'adj.', '大量的；充裕的'],
+      ['accelerate', 'v.', '加速；促进'],
+      ['accommodate', 'v.', '容纳；提供住宿；适应'],
+      ['accomplish', 'v.', '完成；实现'],
+      ['accurate', 'adj.', '准确的；精确的'],
+      ['adaptable', 'adj.', '能适应的；适应性强的'],
+      ['adequate', 'adj.', '足够的；合格的'],
+      ['adjacent', 'adj.', '邻近的；毗连的'],
+      ['adjust', 'v.', '调整；调节；适应'],
+      ['advocate', 'v./n.', '提倡；拥护者'],
+      ['aesthetic', 'adj.', '审美的；美学的'],
+      ['allocate', 'v.', '分配；拨出'],
+      ['ambiguous', 'adj.', '模棱两可的；含糊不清的'],
+      ['amplify', 'v.', '放大；增强；详述'],
+      ['analogy', 'n.', '类比；比拟'],
+      ['anticipate', 'v.', '预期；预料'],
+      ['apparent', 'adj.', '明显的；表面上的'],
+      ['arbitrary', 'adj.', '任意的；武断的'],
+      ['articulate', 'v./adj.', '清晰表达；善于表达的'],
+      ['aspire', 'v.', '渴望；有志于'],
+      ['assemble', 'v.', '集合；装配'],
+      ['assert', 'v.', '断言；主张；维护'],
+      ['assess', 'v.', '评估；评定'],
+      ['assimilate', 'v.', '吸收；同化'],
+      ['autonomous', 'adj.', '自治的；自主的'],
+      ['baffle', 'v.', '使困惑；难住'],
+      ['banish', 'v.', '放逐；驱逐；消除'],
+      ['benchmark', 'n.', '基准；标准'],
+      ['benign', 'adj.', '良性的；和蔼的'],
+      ['bizarre', 'adj.', '奇异的；古怪的'],
+      ['blunt', 'adj./v.', '钝的；直言不讳的；削弱'],
+      ['boast', 'v./n.', '自夸；拥有（引以为傲的事物）'],
+      ['breach', 'n./v.', '违反；缺口；突破'],
+      ['brisk', 'adj.', '轻快的；兴隆的'],
+      ['brittle', 'adj.', '易碎的；脆弱的'],
+      ['browse', 'v.', '浏览；吃草'],
+      ['calibrate', 'v.', '校准；标定'],
+      ['camouflage', 'n./v.', '伪装；掩饰'],
+      ['candidacy', 'n.', '候选人资格'],
+      ['catalyst', 'n.', '催化剂；促进因素'],
+      ['cautious', 'adj.', '谨慎的；小心的'],
+      ['cease', 'v.', '停止；终止'],
+      ['chronic', 'adj.', '慢性的；长期的'],
+      ['clarify', 'v.', '澄清；阐明'],
+      ['coherent', 'adj.', '连贯的；条理清晰的'],
+      ['coincide', 'v.', '同时发生；相符'],
+      ['collaborate', 'v.', '合作；协作'],
+      ['collide', 'v.', '碰撞；冲突'],
+      ['commence', 'v.', '开始；着手'],
+      ['compact', 'adj./v.', '紧凑的；压实'],
+      ['compel', 'v.', '强迫；迫使'],
+      ['compensate', 'v.', '补偿；弥补'],
+      ['compile', 'v.', '汇编；编制'],
+      ['complement', 'v./n.', '补充；补足物'],
+      ['comply', 'v.', '遵从；服从'],
+      ['comprehensive', 'adj.', '全面的；综合的'],
+      ['comprise', 'v.', '包含；由……组成'],
+      ['conceive', 'v.', '构想；设想；怀孕'],
+      ['concise', 'adj.', '简明的；简洁的'],
+      ['concur', 'v.', '同意；一致；同时发生'],
+      ['condemn', 'v.', '谴责；判刑'],
+      ['confer', 'v.', '商议；授予'],
+      ['confine', 'v.', '限制；禁闭'],
+      ['conform', 'v.', '遵守；符合；顺应'],
+      ['confront', 'v.', '面对；正视；对抗'],
+      ['consecutive', 'adj.', '连续的；连贯的'],
+      ['consensus', 'n.', '共识；一致同意'],
+      ['conserve', 'v.', '保护；保存；节约'],
+      ['consolidate', 'v.', '巩固；合并'],
+      ['conspicuous', 'adj.', '显眼的；引人注目的'],
+      ['constitute', 'v.', '构成；组成；设立'],
+      ['constrain', 'v.', '限制；约束'],
+      ['consult', 'v.', '咨询；查阅；商量'],
+      ['contemplate', 'v.', '沉思；考虑；注视'],
+      ['contend', 'v.', '声称；竞争；斗争'],
+      ['contradict', 'v.', '反驳；与……矛盾'],
+      ['converge', 'v.', '汇合；趋同'],
+      ['convey', 'v.', '传达；运送'],
+      ['convict', 'v./n.', '宣判有罪；罪犯'],
+      ['coordinate', 'v./n.', '协调；坐标'],
+      ['correlate', 'v.', '使相互关联；相关'],
+      ['corrode', 'v.', '腐蚀；侵蚀'],
+      ['counteract', 'v.', '抵消；中和'],
+      ['credible', 'adj.', '可信的；可靠的'],
+      ['criterion', 'n.', '标准；准则'],
+      ['culminate', 'v.', '达到顶点；以……告终'],
+      ['cumulative', 'adj.', '累积的；渐增的'],
+      ['curtail', 'v.', '削减；缩短'],
+      ['cynical', 'adj.', '愤世嫉俗的；怀疑的'],
+      ['decipher', 'v.', '破译；辨认'],
+      ['dedicate', 'v.', '奉献；致力于'],
+      ['deduce', 'v.', '演绎；推断'],
+      ['deficient', 'adj.', '缺乏的；不足的'],
+      ['deliberate', 'adj./v.', '故意的；深思熟虑'],
+      ['depict', 'v.', '描绘；描写'],
+      ['deplete', 'v.', '耗尽；使枯竭'],
+      ['designate', 'v.', '指定；指派；标明'],
+      ['deteriorate', 'v.', '恶化；变坏'],
+      ['deviate', 'v.', '偏离；背离'],
+      ['diminish', 'v.', '减少；缩小；贬低']
+    ];
+
+    const BASE_LIST_04_HEAD = [
+      ['abate', 'v.', '减轻；减弱；减少'],
+      ['abdicate', 'v.', '退位；放弃（职责或权力）'],
+      ['abhor', 'v.', '憎恶；痛恨'],
+      ['abridge', 'v.', '删节；缩短'],
+      ['absolve', 'v.', '赦免；免除（责任）'],
+      ['abstain', 'v.', '戒除；弃权'],
+      ['accentuate', 'v.', '强调；突出'],
+      ['acclaim', 'v./n.', '称赞；赞誉'],
+      ['accolade', 'n.', '荣誉；赞美'],
+      ['accost', 'v.', '搭讪；上前攀谈'],
+      ['accretion', 'n.', '堆积；自然增加'],
+      ['adamant', 'adj.', '坚决的；固执的'],
+      ['admonish', 'v.', '告诫；责备'],
+      ['adroit', 'adj.', '灵巧的；机敏的'],
+      ['adulation', 'n.', '奉承；谄媚'],
+      ['adversary', 'n.', '对手；敌手'],
+      ['affable', 'adj.', '和蔼可亲的；友善的'],
+      ['affinity', 'n.', '密切关系；喜好'],
+      ['affluent', 'adj.', '富裕的；丰富的'],
+      ['aggrandize', 'v.', '扩大；夸大'],
+      ['aghast', 'adj.', '惊骇的；吓呆的'],
+      ['alacrity', 'n.', '敏捷；欣然同意'],
+      ['allegory', 'n.', '寓言；讽喻'],
+      ['alleviate', 'v.', '减轻；缓和'],
+      ['allude', 'v.', '暗指；间接提到'],
+      ['aloof', 'adj.', '冷漠的；疏离的'],
+      ['amalgamate', 'v.', '合并；混合'],
+      ['ameliorate', 'v.', '改善；改良'],
+      ['amenable', 'adj.', '顺从的；经得起检验的'],
+      ['amiable', 'adj.', '和蔼可亲的；友好的'],
+      ['anachronism', 'n.', '时代错误；过时的事物'],
+      ['anarchy', 'n.', '无政府状态；混乱'],
+      ['animosity', 'n.', '仇恨；敌意'],
+      ['annul', 'v.', '废除；取消'],
+      ['anomaly', 'n.', '异常；反常现象'],
+      ['antagonize', 'v.', '使敌对；激怒'],
+      ['antidote', 'n.', '解毒剂；矫正方法'],
+      ['antipathy', 'n.', '反感；厌恶'],
+      ['apathy', 'n.', '冷漠；无兴趣'],
+      ['appease', 'v.', '安抚；平息'],
+      ['apprehensive', 'adj.', '忧虑的；担心的'],
+      ['apprise', 'v.', '通知；告知'],
+      ['approbation', 'n.', '认可；赞许'],
+      ['arduous', 'adj.', '艰巨的；费力的'],
+      ['arid', 'adj.', '干旱的；枯燥的'],
+      ['ascetic', 'adj./n.', '苦行的；禁欲主义者'],
+      ['asperity', 'n.', '严酷；粗暴'],
+      ['assiduous', 'adj.', '勤勉的；刻苦的'],
+      ['assuage', 'v.', '缓和；平息'],
+      ['astute', 'adj.', '精明的；敏锐的'],
+      ['atrophy', 'v./n.', '萎缩；衰退'],
+      ['audacious', 'adj.', '大胆的；鲁莽的'],
+      ['augment', 'v.', '增加；扩大'],
+      ['auspicious', 'adj.', '吉利的；有利的'],
+      ['austere', 'adj.', '简朴的；严峻的'],
+      ['avarice', 'n.', '贪婪；贪财'],
+      ['aversion', 'n.', '厌恶；反感'],
+      ['banal', 'adj.', '陈腐的；平庸的'],
+      ['benevolent', 'adj.', '仁慈的；慈善的'],
+      ['bequeath', 'v.', '遗赠；传下'],
+      ['berate', 'v.', '严厉斥责'],
+      ['blatant', 'adj.', '公然的；喧嚣的'],
+      ['bleak', 'adj.', '荒凉的；暗淡的'],
+      ['blight', 'n./v.', '枯萎病；破坏'],
+      ['boisterous', 'adj.', '喧闹的；欢腾的'],
+      ['bombastic', 'adj.', '夸夸其谈的；浮夸的'],
+      ['boon', 'n.', '恩惠；福利'],
+      ['brevity', 'n.', '简短；简洁'],
+      ['buoyant', 'adj.', '有浮力的；乐观向上的'],
+      ['buttress', 'v./n.', '支持；扶壁'],
+      ['cacophony', 'n.', '刺耳的嘈杂声'],
+      ['cajole', 'v.', '哄骗；劝诱'],
+      ['callous', 'adj.', '无情的；冷漠的'],
+      ['calumny', 'n.', '诽谤；中伤'],
+      ['candor', 'n.', '坦率；直爽'],
+      ['capitulate', 'v.', '屈服；投降'],
+      ['castigate', 'v.', '严厉批评；惩罚'],
+      ['caustic', 'adj.', '刻薄的；腐蚀性的'],
+      ['censure', 'v./n.', '指责；谴责'],
+      ['chagrin', 'n.', '懊恼；失望'],
+      ['charlatan', 'n.', '骗子；江湖郎中'],
+      ['chastise', 'v.', '严惩；斥责'],
+      ['chicanery', 'n.', '欺骗；诡计'],
+      ['choleric', 'adj.', '易怒的；暴躁的'],
+      ['circumlocution', 'n.', '迂回的说法；遁词'],
+      ['circumvent', 'v.', '规避；绕过'],
+      ['clairvoyant', 'adj./n.', '有洞察力的；预言者'],
+      ['clemency', 'n.', '仁慈；宽厚'],
+      ['coalesce', 'v.', '联合；合并'],
+      ['coerce', 'v.', '强迫；胁迫'],
+      ['cognizant', 'adj.', '意识到的；认知的'],
+      ['complacent', 'adj.', '自满的；得意的'],
+      ['compliant', 'adj.', '顺从的；服从的'],
+      ['complicity', 'n.', '共谋；同谋'],
+      ['conciliatory', 'adj.', '安抚的；调解的'],
+      ['conflagration', 'n.', '大火；大灾难'],
+      ['conjecture', 'n./v.', '推测；猜想'],
+      ['connive', 'v.', '默许；纵容；勾结'],
+      ['connoisseur', 'n.', '鉴赏家；行家'],
+      ['contrite', 'adj.', '悔恨的；痛悔的']
+    ];
+
+    const BUILTIN_HEAD_BY_LIST = [
+      BASE_LIST_01_HEAD,
+      BASE_LIST_02_HEAD,
+      BASE_LIST_03_HEAD,
+      BASE_LIST_04_HEAD
+    ];
+
     function mergeHeadWithExternal(headEntries, _unusedFallback, externalEntries) {
       const head = headEntries.slice(0, BUILTIN_HEAD_COUNT);
       const ext = Array.isArray(externalEntries) && externalEntries.length > 0
@@ -707,37 +846,32 @@
     const VOCABULARY_LISTS = [
       {
         id: 'list_01',
-        sliderLabel: 'List 01'
+        sliderLabel: 'List 01',
+        baseEntries: mergeHeadWithExternal(BASE_LIST_01_HEAD, BASE_LIST_01_HEAD, externalListsCache[0])
       },
       {
         id: 'list_02',
-        sliderLabel: 'List 02'
+        sliderLabel: 'List 02',
+        baseEntries: mergeHeadWithExternal(BASE_LIST_02_HEAD, BASE_LIST_02_HEAD, externalListsCache[1])
       },
       {
         id: 'list_03',
-        sliderLabel: 'List 03'
+        sliderLabel: 'List 03',
+        baseEntries: mergeHeadWithExternal(BASE_LIST_03_HEAD, BASE_LIST_03_HEAD, externalListsCache[2])
       },
       {
         id: 'list_04',
-        sliderLabel: 'List 04'
+        sliderLabel: 'List 04',
+        baseEntries: mergeHeadWithExternal(BASE_LIST_04_HEAD, BASE_LIST_04_HEAD, externalListsCache[3])
       }
     ];
 
     function getListByIndex(index) {
       const safeIdx = Math.max(0, Math.min(VOCABULARY_LISTS.length - 1, Number(index) || 0));
       const baseList = VOCABULARY_LISTS[safeIdx];
-      let entries = [];
-
-      if (safeIdx === 0 || safeIdx === 1) {
-        const defaultHead = safeIdx === 0 ? BASE_LIST_01_HEAD : BASE_LIST_02_HEAD;
-        const extTail = Array.isArray(externalListsCache[safeIdx]) ? externalListsCache[safeIdx] : [];
-        entries = mergeHeadWithExternal(defaultHead, defaultHead, extTail);
-      } else if (Array.isArray(externalListsCache[safeIdx]) && externalListsCache[safeIdx].length > 0) {
-        entries = externalListsCache[safeIdx].map((item, idx) => sanitizeWordEntry(item, idx)).filter(Boolean);
-      } else {
-        const fallbackEntries = safeIdx === 2 ? BASE_LIST_03_ENTRIES : BASE_LIST_04_ENTRIES;
-        entries = fallbackEntries.map((item, idx) => sanitizeWordEntry(item, idx)).filter(Boolean);
-      }
+      const defaultHead = BUILTIN_HEAD_BY_LIST[safeIdx] || BASE_LIST_01_HEAD;
+      const extTail = Array.isArray(externalListsCache[safeIdx]) ? externalListsCache[safeIdx] : [];
+      const entries = mergeHeadWithExternal(defaultHead, defaultHead, extTail);
 
       return {
         ...baseList,
@@ -770,10 +904,6 @@
       } catch (err) {
         reconcileAllListsWithCurrentData();
         renderAll();
-        const storageEl = document.getElementById('storageSummary');
-        if (storageEl) {
-          storageEl.innerHTML = '<span>LocalStorage synced · External JSON not loaded (run via local server)</span>';
-        }
       }
     }
 
@@ -1089,28 +1219,6 @@
       renderAll();
     }
 
-    function leaveTwoPairsForTest() {
-      if (modalViewMode !== 'matching' || !Array.isArray(matchDeck) || matchDeck.length === 0) return;
-
-      if (matchResetTimer) {
-        clearTimeout(matchResetTimer);
-        matchResetTimer = null;
-      }
-
-      const uniqueWordIds = Array.from(new Set(matchDeck.map((c) => c.wordId)));
-      const keepWordIds = new Set(uniqueWordIds.slice(0, 2));
-
-      matchDeck.forEach((card) => {
-        card.matched = !keepWordIds.has(card.wordId);
-      });
-
-      selectedCardUid = null;
-      newlyMatchedCardUids.clear();
-      mismatchedCardUids.clear();
-      matchLock = false;
-      renderAll();
-    }
-
     function handleModalPrimaryAction() {
       if (modalViewMode === 'result') {
         returnToReviewFromResult();
@@ -1314,7 +1422,6 @@
 
       const primaryBtn = document.getElementById('modalPrimaryBtn');
       const secondaryBtn = document.getElementById('modalSecondaryBtn');
-      const testTwoPairsBtn = document.getElementById('testTwoPairsBtn');
       const matchStatusEl = document.getElementById('modalMatchStatus');
       const progressPillEl = document.getElementById('modalProgressPill');
       const congratsOverlayEl = document.getElementById('perfectCongratsOverlay');
@@ -1332,7 +1439,6 @@
         if (congratsOverlayEl) congratsOverlayEl.classList.add('hidden');
         if (secondaryBtn) secondaryBtn.classList.add('hidden');
         if (primaryBtn) primaryBtn.classList.add('hidden');
-        if (testTwoPairsBtn) testTwoPairsBtn.classList.remove('hidden');
         if (matchStatusEl) matchStatusEl.textContent = `Moves: ${matchMovesCount}`;
         renderMatchingCardsGrid();
       } else if (modalViewMode === 'result') {
@@ -1344,7 +1450,6 @@
           if (progressPillEl) progressPillEl.classList.add('hidden');
           if (secondaryBtn) secondaryBtn.classList.add('hidden');
           if (primaryBtn) primaryBtn.classList.add('hidden');
-          if (testTwoPairsBtn) testTwoPairsBtn.classList.add('hidden');
           if (matchStatusEl) matchStatusEl.textContent = `Moves: ${lastCompletedMoves}`;
           renderMatchingCardsGrid();
           if (congratsOverlayEl) congratsOverlayEl.classList.remove('hidden');
@@ -1359,7 +1464,6 @@
             primaryBtn.classList.remove('hidden');
             primaryBtn.textContent = 'Continue';
           }
-          if (testTwoPairsBtn) testTwoPairsBtn.classList.add('hidden');
           if (matchStatusEl) matchStatusEl.textContent = `Moves: ${lastCompletedMoves}`;
           renderRoundResultView(allListWords);
         }
@@ -1378,7 +1482,6 @@
           primaryBtn.classList.remove('hidden');
           primaryBtn.textContent = 'Start Matching';
         }
-        if (testTwoPairsBtn) testTwoPairsBtn.classList.add('hidden');
         if (matchStatusEl) matchStatusEl.textContent = '';
         renderCurrentRoundWords(allListWords, listProgress);
       }
@@ -1395,10 +1498,10 @@
       grid.innerHTML = missedWords.map((word) => `
         <div class="w-full min-h-[84px] sm:min-h-[96px] overflow-hidden text-left rounded-xl sm:rounded-2xl p-2.5 sm:p-3 md:p-3.5 border-[1.5px] border-[var(--accent-bg)] bg-[var(--bg-card)] shadow-[0_2px_10px_rgba(125,71,84,0.08)] transition flex flex-col justify-center gap-1">
           <div class="flex items-baseline justify-between gap-1.5 min-w-0">
-            <span class="text-sm sm:text-base md:text-[17px] font-bold text-[var(--text-primary)] truncate">${escapeHtml(word.term)}</span>
-            <span class="text-[11px] sm:text-xs italic text-[var(--text-muted)] shrink-0">${escapeHtml(word.pos)}</span>
+            <span class="text-sm sm:text-[17px] md:text-[18px] font-bold text-[var(--text-primary)] truncate">${escapeHtml(word.term)}</span>
+            <span class="text-[11px] sm:text-[13px] italic text-[var(--text-muted)] shrink-0">${escapeHtml(word.pos)}</span>
           </div>
-          <p class="text-xs sm:text-[13px] md:text-[13.5px] text-[var(--text-muted)] leading-snug line-clamp-2">${escapeHtml(word.meaning)}</p>
+          <p class="text-xs sm:text-[14px] md:text-[14.5px] text-[var(--text-muted)] leading-snug line-clamp-2">${escapeHtml(word.meaning)}</p>
         </div>
       `).join('');
     }
@@ -1451,10 +1554,10 @@
 
         card.innerHTML = `
           <div class="flex items-baseline justify-between gap-1.5 min-w-0">
-            <span class="text-sm sm:text-base md:text-[17px] font-bold text-[var(--text-primary)] truncate">${escapeHtml(word.term)}</span>
-            <span class="text-[11px] sm:text-xs italic text-[var(--text-muted)] shrink-0">${escapeHtml(word.pos)}</span>
+            <span class="text-sm sm:text-[17px] md:text-[18px] font-bold text-[var(--text-primary)] truncate">${escapeHtml(word.term)}</span>
+            <span class="text-[11px] sm:text-[13px] italic text-[var(--text-muted)] shrink-0">${escapeHtml(word.pos)}</span>
           </div>
-          <p class="text-xs sm:text-[13px] md:text-[13.5px] text-[var(--text-muted)] leading-snug line-clamp-2">${escapeHtml(word.meaning)}</p>
+          <p class="text-xs sm:text-[14px] md:text-[14.5px] text-[var(--text-muted)] leading-snug line-clamp-2">${escapeHtml(word.meaning)}</p>
         `;
 
         grid.appendChild(card);
@@ -1492,8 +1595,8 @@
         ].join(' ');
 
         const textClass = card.lang === 'en'
-          ? 'text-xs sm:text-sm md:text-[15px] font-bold tracking-[-0.01em] truncate'
-          : 'text-[11px] sm:text-xs md:text-[13px] font-medium leading-tight line-clamp-2';
+          ? 'text-xs sm:text-[15px] md:text-[16px] font-bold tracking-[-0.01em] truncate'
+          : 'text-[11px] sm:text-[13px] md:text-[14px] font-medium leading-tight line-clamp-2';
 
         btn.innerHTML = `<span class="${textClass}">${escapeHtml(card.label)}</span>`;
         grid.appendChild(btn);
