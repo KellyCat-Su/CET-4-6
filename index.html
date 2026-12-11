@@ -1,0 +1,1733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title id="pageTitle">Word Match</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-outer: #969CBF;
+      --bg-panel: #F4F5FB;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #E4E7F5;
+      --border-soft: #C6CCE4;
+      --border-hover: #9FA8CE;
+      --text-primary: #26293B;
+      --text-muted: #4A506E;
+      --accent-bg: #7D4754;
+      --accent-border: #643641;
+      --accent-text: #FFFFFF;
+      --accent-soft-bg: #F3E5E8;
+      --accent-soft-border: #D5AFB8;
+      --accent-soft-text: #5C2B37;
+      --focus-ring: #7D4754;
+      --modal-backdrop: rgba(34, 37, 54, 0.44);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-outer);
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .cream-frame {
+      background-color: var(--bg-panel);
+      border: 1.5px solid var(--border-soft);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75), 0 10px 28px rgba(34, 37, 54, 0.16);
+    }
+
+    .cream-card {
+      background-color: var(--bg-card);
+      border: 1.5px solid var(--border-soft);
+      color: var(--text-primary);
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+    }
+
+    .cream-card:hover {
+      border-color: var(--border-hover);
+      box-shadow: 0 6px 16px rgba(34, 37, 54, 0.1);
+      transform: translateY(-1px);
+    }
+
+    .cream-card:active {
+      transform: translateY(0);
+    }
+
+    .cream-static-card {
+      background-color: var(--bg-card);
+      border: 1.5px solid var(--border-soft);
+      color: var(--text-primary);
+    }
+
+    .soft-badge {
+      background-color: var(--accent-soft-bg);
+      border: 1px solid var(--accent-soft-border);
+      color: var(--accent-soft-text);
+    }
+
+    .subtle-surface {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-soft);
+      color: var(--text-muted);
+    }
+
+    .modal-backdrop {
+      background-color: var(--modal-backdrop);
+      backdrop-filter: blur(2px);
+    }
+
+    .sage-pill {
+      background-color: var(--accent-bg);
+      border: 1px solid var(--accent-border);
+      color: var(--accent-text);
+    }
+
+    .list-slider-track {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      align-items: center;
+      padding: 3px;
+      border-radius: 9999px;
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-soft);
+      user-select: none;
+      touch-action: pan-y;
+    }
+
+    .list-slider-thumb {
+      position: absolute;
+      top: 3px;
+      bottom: 3px;
+      left: 3px;
+      width: calc((100% - 6px) / 4);
+      border-radius: 9999px;
+      background-color: var(--accent-bg);
+      border: 1px solid var(--accent-border);
+      box-shadow: 0 2px 6px rgba(38, 41, 59, 0.16);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    @keyframes matchShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-4px); }
+      50% { transform: translateX(4px); }
+      75% { transform: translateX(-3px); }
+    }
+
+    .animate-match-shake {
+      animation: matchShake 0.28s ease-in-out;
+    }
+
+    @keyframes matchPopOut {
+      0% { transform: scale(1); opacity: 1; }
+      45% { transform: scale(1.04); opacity: 1; }
+      100% { transform: scale(0.86); opacity: 0; }
+    }
+
+    .animate-match-vanish {
+      animation: matchPopOut 0.26s ease-out forwards;
+      pointer-events: none;
+    }
+
+    @keyframes congratsPopIn {
+      0% { transform: scale(0.86) translateY(8px); opacity: 0; }
+      65% { transform: scale(1.03) translateY(-2px); opacity: 1; }
+      100% { transform: scale(1) translateY(0); opacity: 1; }
+    }
+
+    .animate-congrats-pop {
+      animation: congratsPopIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .list-slider-option {
+      position: relative;
+      z-index: 1;
+      padding: 2px 8px;
+      line-height: 1.25;
+      font-size: 11.5px;
+      font-weight: 600;
+      border-radius: 9999px;
+      text-align: center;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: color 0.18s ease;
+    }
+
+    #gamesGrid {
+      scrollbar-width: thin;
+      scrollbar-color: #BBB9CD rgba(150, 156, 191, 0.28);
+    }
+
+    #gamesGrid::-webkit-scrollbar {
+      width: 9px;
+    }
+
+    #gamesGrid::-webkit-scrollbar-track {
+      background: rgba(150, 156, 191, 0.28);
+      border-radius: 9999px;
+      margin: 4px 0;
+    }
+
+    #gamesGrid::-webkit-scrollbar-thumb {
+      background: #BBB9CD;
+      border-radius: 9999px;
+      border: 2px solid transparent;
+      background-clip: content-box;
+    }
+
+    #gamesGrid::-webkit-scrollbar-thumb:hover {
+      background: #CF9CB0;
+      background-clip: content-box;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex items-center justify-center py-5 px-3 sm:py-8 sm:px-6 md:py-10 md:px-8 lg:px-10">
+  <main class="w-full max-w-[1160px] mx-auto cream-frame rounded-3xl p-4 sm:p-7 md:p-8 lg:p-9 h-[82vh] md:h-[84vh] min-h-[520px] max-h-[900px] flex flex-col gap-5 md:gap-6 overflow-hidden">
+    <div class="pt-1 pb-0.5 flex items-center justify-center text-center">
+      <h1 id="mainAppTitle" class="w-full text-center text-lg sm:text-xl md:text-2xl font-bold tracking-[-0.015em] text-[var(--text-primary)]">
+        Word Match
+      </h1>
+    </div>
+
+    <header
+      aria-label="Vocabulary pool summary and group sliders"
+      class="cream-static-card rounded-xl px-3.5 py-1.5 sm:px-5 sm:py-2 md:px-6 md:py-2 flex flex-row items-center justify-between gap-2 sm:gap-4"
+    >
+      <p id="drawingSummaryText" class="text-[11.5px] sm:text-sm md:text-[14.5px] font-semibold tracking-[-0.01em] text-[var(--text-muted)] truncate min-w-0">
+        Drawing from <span id="drawingSourceLabel" class="font-bold text-[var(--text-primary)]">CET-4</span> (<span id="poolSizeSpan" class="font-bold text-[var(--text-primary)]">807</span> words).
+      </p>
+
+      <div class="flex items-center justify-end shrink-0">
+        <div
+          id="vocabGroupSlider"
+          role="tablist"
+          aria-label="Switch between 4 vocabulary word groups"
+          class="list-slider-track w-[216px] sm:w-[300px] md:w-[332px]"
+        >
+          <span id="vocabSliderThumb" class="list-slider-thumb" aria-hidden="true"></span>
+          <button
+            type="button"
+            role="tab"
+            data-list-index="0"
+            aria-selected="true"
+            onclick="selectVocabularyList(0)"
+            class="list-slider-option text-white"
+          >
+            List 01
+          </button>
+          <button
+            type="button"
+            role="tab"
+            data-list-index="1"
+            aria-selected="false"
+            onclick="selectVocabularyList(1)"
+            class="list-slider-option text-[var(--text-muted)]"
+          >
+            List 02
+          </button>
+          <button
+            type="button"
+            role="tab"
+            data-list-index="2"
+            aria-selected="false"
+            onclick="selectVocabularyList(2)"
+            class="list-slider-option text-[var(--text-muted)]"
+          >
+            List 03
+          </button>
+          <button
+            type="button"
+            role="tab"
+            data-list-index="3"
+            aria-selected="false"
+            onclick="selectVocabularyList(3)"
+            class="list-slider-option text-[var(--text-muted)]"
+          >
+            List 04
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <section id="gamesGrid" aria-label="Available vocabulary games" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 md:gap-4 items-start content-start flex-1 min-h-0 overflow-y-scroll pr-2"></section>
+
+    <footer class="mt-auto pt-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-xs text-[var(--text-muted)]">
+      <div id="storageSummary" class="flex flex-wrap items-center gap-x-4 gap-y-1">
+        <span>LocalStorage synced</span>
+      </div>
+      <span id="roundsCompletedCount" class="sm:ml-auto">Rounds completed: 0</span>
+    </footer>
+  </main>
+
+  <div
+    id="gameModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+    class="fixed inset-0 z-50 hidden modal-backdrop flex items-center justify-center p-2.5 sm:p-4 md:p-6"
+  >
+    <div class="cream-frame w-full max-w-2xl md:max-w-4xl lg:max-w-5xl min-h-[72vh] md:min-h-[76vh] max-h-[92vh] rounded-3xl flex flex-col overflow-hidden">
+      <div class="px-4 py-3 sm:px-6 sm:py-3.5 md:px-7 md:py-4 bg-[var(--bg-card)] border-b border-[var(--border-soft)] flex items-center justify-between gap-3 shrink-0">
+        <div class="w-8 sm:w-9 shrink-0" aria-hidden="true"></div>
+        <div class="min-w-0 flex-1 text-center">
+          <div class="flex flex-wrap items-center justify-center gap-2">
+            <h2 id="modalTitle" class="text-base sm:text-lg md:text-xl font-bold text-[var(--text-primary)] truncate">
+              Word Review
+            </h2>
+            <span id="modalProgressPill" class="hidden soft-badge px-2.5 py-0.5 rounded-full text-xs font-bold tabular-nums">
+              0 / 60
+            </span>
+          </div>
+          <p id="modalSubtitle" class="mt-0.5 text-xs sm:text-[13px] text-[var(--text-muted)] truncate">
+            Review the words first, then start the game
+          </p>
+        </div>
+        <button
+          type="button"
+          onclick="closeGameModal()"
+          aria-label="Close practice modal"
+          class="p-2 rounded-xl subtle-surface hover:brightness-95 transition cursor-pointer shrink-0"
+        >
+          <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div id="feedbackBanner" class="hidden mx-4 sm:mx-6 md:mx-7 mt-2.5 px-3.5 py-2 rounded-2xl text-xs font-medium border items-center justify-between gap-3 shrink-0">
+        <span id="feedbackText"></span>
+      </div>
+
+      <div class="relative p-3 sm:p-4 md:p-5 flex-1 min-h-0 flex items-stretch">
+        <div id="roundWordsGrid" class="w-full flex-1 grid grid-cols-2 sm:grid-cols-4 grid-rows-8 sm:grid-rows-4 gap-2.5 sm:gap-3 md:gap-3.5"></div>
+
+        <div id="perfectCongratsOverlay" class="hidden absolute inset-0 z-10 p-4 sm:p-6 flex items-center justify-center bg-[rgba(38,41,59,0.42)] backdrop-blur-[2px]">
+          <div class="animate-congrats-pop w-full max-w-sm sm:max-w-md rounded-3xl p-6 sm:p-8 bg-[var(--bg-card)] border-2 border-[#7E86B2] shadow-[0_18px_42px_rgba(38,41,59,0.28)] text-center flex flex-col items-center gap-3">
+            <div class="w-12 h-12 rounded-2xl bg-[#ECEEF9] border border-[#C6CCE4] flex items-center justify-center text-2xl sm:text-[26px] select-none" aria-hidden="true">
+              🎉
+            </div>
+            <h3 class="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text-primary)]">
+              Congratulations!
+            </h3>
+            <p class="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
+              You cleared every word pair without a single mismatch!
+            </p>
+            <button
+              type="button"
+              onclick="returnToReviewFromResult()"
+              class="mt-2 px-7 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-[#5B6494] border border-[#4A527B] text-white shadow-sm hover:bg-[#4F5783] transition cursor-pointer"
+            >
+              Continue
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="px-4 py-2.5 sm:px-6 sm:py-3 md:px-7 md:py-3.5 bg-[var(--bg-card)] border-t border-[var(--border-soft)] flex items-center justify-between gap-3 shrink-0">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div id="modalMatchStatus" class="text-xs sm:text-[13px] font-medium text-[var(--text-muted)] truncate"></div>
+          <button
+            id="testTwoPairsBtn"
+            type="button"
+            onclick="leaveTwoPairsForTest()"
+            class="hidden px-2.5 py-1 rounded-lg text-[11px] font-semibold subtle-surface hover:brightness-95 transition cursor-pointer shrink-0"
+          >
+            剩2组
+          </button>
+        </div>
+        <div id="modalFooterActions" class="ml-auto flex items-center gap-2 shrink-0">
+          <button
+            id="modalSecondaryBtn"
+            type="button"
+            onclick="returnToReviewFromResult()"
+            class="hidden px-3.5 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-semibold subtle-surface hover:brightness-95 transition cursor-pointer shrink-0"
+          >
+            Word Review
+          </button>
+          <button
+            id="modalPrimaryBtn"
+            type="button"
+            onclick="handleModalPrimaryAction()"
+            class="px-4 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-semibold sage-pill hover:opacity-95 transition cursor-pointer shrink-0"
+          >
+            Start Matching
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'vocab_消消乐_four_lists_v2';
+    const APP_TITLE = 'Word Match';
+    const WORDS_PER_ROUND = 16;
+    const WORDS_PER_GAME_CARD = 50;
+    const BUILTIN_HEAD_COUNT = 100;
+    const EXTERNAL_DATA_URL = './vocab_lists_data.json';
+
+    let externalListsCache = [null, null, null, null];
+
+    function sanitizeWordEntry(item, idx = 0) {
+      if (!item) return null;
+      if (typeof item === 'object' && !Array.isArray(item)) {
+        const term = String(item.term || item.word || '').trim();
+        if (!term) return null;
+        return {
+          term,
+          pos: String(item.pos || '').trim(),
+          meaning: String(item.meaning || item.cn || '').trim()
+        };
+      }
+      if (Array.isArray(item)) {
+        const term = String(item[0] || '').trim();
+        if (!term) return null;
+        return {
+          term,
+          pos: String(item[1] || '').trim(),
+          meaning: String(item[2] || '').trim()
+        };
+      }
+      const str = String(item).trim();
+      if (!str) return null;
+      return { term: str, pos: '', meaning: '' };
+    }
+
+    function buildListWords(listId, entries) {
+      const safeEntries = Array.isArray(entries) ? entries.filter(Boolean) : [];
+      return safeEntries.map((entry, index) => {
+        const groupNum = Math.floor(index / WORDS_PER_GAME_CARD) + 1;
+        return {
+          id: `${listId}_w_${index + 1}`,
+          term: entry.term,
+          pos: entry.pos,
+          meaning: entry.meaning,
+          group: `G${String(groupNum).padStart(2, '0')}`
+        };
+      });
+    }
+
+    // Built-in head words (Group 01 & Group 02 = 100 words) for List 01 and List 02;
+    // external JSON provides Group 03+ (from word 101 onward).
+    const BASE_LIST_01_HEAD = [
+      ['evaluate', 'v.', '估值，评价'],
+      ['reform', 'n.', '改革，改良'],
+      ['widen', 'v.', '使变宽'],
+      ['description', 'n.', '描述，说明'],
+      ['reasonable', 'adj.', '明智，合理的'],
+      ['aim', 'v.', '目的是，旨在'],
+      ['fear', 'n./v.', '害怕'],
+      ['eventually', 'adv.', '最后，终于'],
+      ['foundation', 'n.', '创办；基础'],
+      ['fault', 'n.', '错误；故障'],
+      ['inspire', 'v.', '激励；启发'],
+      ['status', 'n.', '状况；地位'],
+      ['academy', 'n.', '研究院，专科院校'],
+      ['core', 'n.', '核心，要点'],
+      ['divide', 'n.', '明显差异'],
+      ['equipment', 'n.', '设备，器材'],
+      ['implication', 'n.', '暗示'],
+      ['consideration', 'n.', '考虑；体贴'],
+      ['operation', 'n.', '手术，运转'],
+      ['physician', 'n.', '医师，内科医生'],
+      ['climate', 'n.', '气候'],
+      ['conclude', 'v.', '推断出，得出结论'],
+      ['subordinate', 'adj./n.', '下级的；部属'],
+      ['belong', 'v.', '属于，适应'],
+      ['partnership', 'n.', '伙伴关系，合作'],
+      ['asset', 'n.', '资产，财产'],
+      ['operate', 'v.', '经营；动手术'],
+      ['scenic', 'adj.', '风景优美的'],
+      ['error', 'n.', '错误；差错'],
+      ['experiment', 'n./v.', '实验；做实验'],
+      ['press', 'n.', '报刊'],
+      ['neighbour', 'n.', '邻居'],
+      ['symptom', 'n.', '征兆，症状'],
+      ['correspond', 'v.', '符合，联系'],
+      ['disorder', 'n.', '混乱，失调'],
+      ['portion', 'n./v.', '部分；分配'],
+      ['shrink', 'n.', '收缩，退缩'],
+      ['tunnel', 'n.', '隧道'],
+      ['release', 'v.', '释放，发布'],
+      ['generation', 'n.', '一代（人）'],
+      ['participate', 'v.', '参加'],
+      ['massive', 'adj.', '大量的，巨大的'],
+      ['diabetes', 'n.', '糖尿病'],
+      ['self-esteem', 'n.', '自尊心'],
+      ['freeze', 'v./n.', '使结冰；严寒期'],
+      ['evolve', 'v.', '形成，演变'],
+      ['program', 'n.', '程序，节目'],
+      ['recruit', 'v./n.', '招聘；新成员'],
+      ['inevitable', 'adj.', '不可避免的'],
+      ['negotiate', 'v.', '谈判，协商'],
+      ['tobacco', 'n.', '烟草'],
+      ['otherwise', 'adv.', '否则'],
+      ['definition', 'n.', '定义，清晰度'],
+      ['spouse', 'n.', '配偶'],
+      ['curriculum', 'n.', '课程'],
+      ['hinder', 'v.', '阻碍，打扰'],
+      ['institute', 'n.', '学院，研究所'],
+      ['eliminate', 'v.', '消除，排除'],
+      ['atmosphere', 'n.', '大气，气氛'],
+      ['ingredient', 'n.', '成分 配料 要素'],
+      ['intellectual', 'adj.', '明智的'],
+      ['substance', 'n.', '物质，实质'],
+      ['illustrate', 'v.', '举例；说明'],
+      ['dominate', 'v.', '统治，支配'],
+      ['communicate', 'v.', '交流；传播'],
+      ['major', 'adj./n./v.', '主要的；主修'],
+      ['permanent', 'adj.', '永久的'],
+      ['elementary', 'adj.', '基本的'],
+      ['light', 'n./v.', '光线；照亮'],
+      ['emission', 'n.', '排放，散发'],
+      ['exhaust', 'v./n.', '耗尽；排气'],
+      ['stretch', 'n.', '伸展，延伸，弹性'],
+      ['revolution', 'n.', '革命'],
+      ['essay', 'n.', '散文，随笔'],
+      ['financial', 'adj.', '财政的，金融的'],
+      ['information', 'n.', '消息'],
+      ['exploit', 'v.', '开采，剥削'],
+      ['individual', 'adj./n.', '个人的；个人'],
+      ['luggage', 'n.', '行李'],
+      ['concern', 'v./n.', '涉及；使关心；担心'],
+      ['excellent', 'adj.', '优秀的，杰出的'],
+      ['function', 'n./v.', '功能；起作用'],
+      ['roughly', 'adv.', '大约，粗略地'],
+      ['division', 'n.', '划分，除法'],
+      ['secretary', 'n.', '秘书，大臣'],
+      ['recession', 'n.', '经济衰退'],
+      ['literature', 'n.', '文学'],
+      ['approach', 'v./n.', '接近'],
+      ['access', 'n.', '入口；接近……的方法'],
+      ['comet', 'n.', '彗星'],
+      ['fulfill', 'v.', '履行，实现'],
+      ['estate', 'n.', '庄园，财产'],
+      ['allowance', 'n.', '津贴，零花钱'],
+      ['engage', 'v.', '参与，从事，雇佣'],
+      ['boost', 'n.', '提高，促进'],
+      ['ethnic', 'adj.', '种族的，民族的'],
+      ['intense', 'adj.', '强烈的，紧张的'],
+      ['resident', 'adj./n.', '定居的；居民'],
+      ['inflation', 'n.', '充气，通货膨胀'],
+      ['compound', 'n./v.', '化合物；合成']
+    ];
+
+    const BASE_LIST_02_HEAD = [
+      ['defect', 'n.', '缺点；瑕疵'],
+      ['flexible', 'adj.', '易弯曲的；灵活的'],
+      ['scent', 'n./v.', '香味；踪迹；嗅到'],
+      ['collide', 'v.', '碰撞；冲突'],
+      ['tragic', 'adj.', '悲惨的；悲剧的'],
+      ['erroneous', 'adj.', '错误的；不正确的'],
+      ['shuttle', 'n.', '航天飞机；梭子'],
+      ['participate', 'v.', '参加'],
+      ['advantage', 'n.', '优点；好处'],
+      ['exceptional', 'adj.', '杰出的；异常的'],
+      ['hinder', 'v.', '妨碍'],
+      ['hesitate', 'v.', '犹豫；不情愿'],
+      ['compromise', 'n./v.', '妥协'],
+      ['underlying', 'adj.', '含蓄的；潜在的'],
+      ['feedback', 'n.', '反馈'],
+      ['qualification', 'n.', '合格证书'],
+      ['variable', 'adj./n.', '易变的；变量'],
+      ['enthusiastic', 'adj.', '满腔热情的'],
+      ['precede', 'v.', '在……之前；先于'],
+      ['range', 'n./v.', '一系列；范围；距离'],
+      ['episode', 'n.', '一个事件；插曲'],
+      ['abuse', 'v./n.', '滥用；虐待；辱骂'],
+      ['condemn', 'v.', '谴责；宣判'],
+      ['appreciate', 'v.', '重视；欣赏'],
+      ['sculpture', 'n./v.', '雕刻；雕刻作品'],
+      ['weird', 'adj.', '古怪的；怪诞的'],
+      ['previous', 'adj.', '以前的'],
+      ['wander', 'v.', '漫游；走神'],
+      ['supervise', 'v.', '监督；管理'],
+      ['mortal', 'adj.', '致命的'],
+      ['explosive', 'adj./n.', '爆炸的；炸药'],
+      ['competence', 'n.', '能力；胜任'],
+      ['investigate', 'v.', '调查；研究'],
+      ['eliminate', 'v.', '排除；淘汰'],
+      ['migrate', 'v.', '迁移'],
+      ['reckless', 'adj.', '鲁莽的'],
+      ['penalty', 'n.', '处罚；罚金'],
+      ['impose', 'v.', '把……强加于'],
+      ['accomplish', 'v.', '完成；实现'],
+      ['sponsor', 'n./v.', '发起者；赞助者'],
+      ['tumble', 'v.', '跌倒；暴跌'],
+      ['uphold', 'v.', '支持；维护'],
+      ['propel', 'v.', '推动；驱使'],
+      ['descent', 'n.', '下降；斜坡'],
+      ['drawback', 'n.', '缺点；不利条件'],
+      ['illuminate', 'v.', '照明；阐明'],
+      ['adhere', 'v.', '黏附；遵守；坚持'],
+      ['indicative', 'adj.', '象征的'],
+      ['reckon', 'v.', '认为；考虑到'],
+      ['redundant', 'adj.', '多余的'],
+      ['dominate', 'v.', '支配'],
+      ['reverse', 'v./adj.', '撤销反转；反面的'],
+      ['proportion', 'n.', '比例；部分'],
+      ['calculate', 'v.', '计算；估计'],
+      ['identical', 'adj.', '相同的'],
+      ['innovation', 'n.', '改革；创新'],
+      ['intrigued', 'adj.', '好奇的；被迷住的'],
+      ['epidemic', 'adj./n.', '流行病'],
+      ['encounter', 'v./n.', '遇到；遭遇'],
+      ['accelerate', 'v.', '（使）加快'],
+      ['energetic', 'adj.', '精力充沛的'],
+      ['heighten', 'v.', '（使）提高；加强'],
+      ['passive', 'adj.', '被动的；消极的'],
+      ['consumption', 'n.', '消耗量；消耗'],
+      ['bald', 'adj.', '秃的；磨光的'],
+      ['spill', 'v.', '（使）溢出；（使）洒落'],
+      ['calorie', 'n.', '卡（路里）'],
+      ['doubtful', 'adj.', '难以预测的；可疑的'],
+      ['prevalent', 'adj.', '流行的；普遍的'],
+      ['appeal', 'n./v.', '恳求；吸引力；上诉'],
+      ['dump', 'v./n.', '倾倒；丢弃；垃圾场'],
+      ['yell', 'v./n.', '叫喊'],
+      ['saying', 'n.', '谚语'],
+      ['forecast', 'n./v.', '预测'],
+      ['brew', 'v./n.', '酿造；冲泡；茶；咖啡'],
+      ['circulation', 'n.', '循环；流通'],
+      ['perceive', 'v.', '感知；认识到'],
+      ['appearance', 'n.', '出现；外表'],
+      ['export', 'n./v.', '出口（物）；出口'],
+      ['transfer', 'v./n.', '转移；调动；转学'],
+      ['genetic', 'adj.', '遗传（学）的'],
+      ['offspring', 'n.', '后代'],
+      ['distribute', 'v.', '分布；发散'],
+      ['accompany', 'v.', '陪伴；伴随'],
+      ['persist', 'v.', '坚持不懈；持续'],
+      ['differentiate', 'v.', '区别；使不同'],
+      ['perspective', 'n.', '视角；透视图'],
+      ['fabricate', 'v.', '捏造；制造'],
+      ['abundance', 'n.', '大量；充足'],
+      ['batch', 'n.', '一批；一群；一批生产量'],
+      ['elapse', 'v.', '（时间）流逝'],
+      ['seal', 'n.', '封条；图章；海豹'],
+      ['mature', 'adj.', '成熟的；成年人的'],
+      ['combination', 'n.', '结合（体）'],
+      ['lean', 'v./adj./n.', '倾斜；靠；瘦的；瘦肉'],
+      ['incline', 'v./n.', '（使）倾斜；斜坡'],
+      ['index', 'n./v.', '索引；指数；为……编索引'],
+      ['nutrition', 'n.', '营养'],
+      ['constant', 'adj.', '持续不断的'],
+      ['regardless', 'adv.', '不管怎样']
+    ];
+
+    const BASE_LIST_03_ENTRIES = [
+      ['garrulous', 'adj.', '絮絮叨叨的；饶舌的'],
+      ['hegemony', 'n.', '霸权；支配地位'],
+      ['impetuous', 'adj.', '鲁莽的；冲动的'],
+      ['jovial', 'adj.', '快活的；友好的'],
+      ['knack', 'n.', '诀窍；本领'],
+      ['lethargic', 'adj.', '无精打采的；昏昏欲睡的'],
+      ['maverick', 'n.', '特立独行的人'],
+      ['nefarious', 'adj.', '邪恶的；穷凶极恶的'],
+      ['obdurate', 'adj.', '固执的；冷酷无情的'],
+      ['paradox', 'n.', '悖论；自相矛盾的话'],
+      ['quaint', 'adj.', '古雅有趣的；离奇迷人的'],
+      ['reticent', 'adj.', '沉默寡言的；缄默的'],
+      ['spurious', 'adj.', '伪造的；虚假的'],
+      ['tenuous', 'adj.', '纤弱的；站不住脚的'],
+      ['unequivocal', 'adj.', '明确的；不含糊的'],
+      ['vicarious', 'adj.', '间接感受到的；替代的'],
+      ['whimsical', 'adj.', '异想天开的；古怪有趣的'],
+      ['yoke', 'v.', '把……连接在一起；束缚'],
+      ['zealot', 'n.', '狂热分子；盲信者'],
+      ['aberration', 'n.', '反常现象；偏差'],
+      ['bellicose', 'adj.', '好战的；爱打架的'],
+      ['circumspect', 'adj.', '慎重的；小心翼翼的'],
+      ['disparage', 'v.', '贬低；轻视'],
+      ['ebullient', 'adj.', '热情洋溢的；兴高采烈的'],
+      ['fastidious', 'adj.', '挑剔的；一丝不苟的'],
+      ['grandiloquent', 'adj.', '夸夸其谈的；浮夸的'],
+      ['hubris', 'n.', '傲慢；狂妄自大'],
+      ['ignominious', 'adj.', '可耻的；不光彩的'],
+      ['juxtaposition', 'n.', '并列；并置对比'],
+      ['languid', 'adj.', '倦怠的；懒洋洋的']
+    ];
+
+    const BASE_LIST_04_ENTRIES = [
+      ['magnanimous', 'adj.', '宽宏大量的；大度的'],
+      ['nadir', 'n.', '最低点；低谷'],
+      ['oblivious', 'adj.', '未察觉的；不在意的'],
+      ['perspicacious', 'adj.', '有洞察力的；敏锐的'],
+      ['quintessential', 'adj.', '典型的；精髓的'],
+      ['rancor', 'n.', '怨恨；深仇'],
+      ['salient', 'adj.', '显著的；突出的'],
+      ['trepidation', 'n.', '恐惧；惶恐不安'],
+      ['unctuous', 'adj.', '油腔滑调的；虚情假意的'],
+      ['vociferous', 'adj.', '大声疾呼的；喧嚷的'],
+      ['wistful', 'adj.', '惆怅的；渴望的'],
+      ['xenophobia', 'n.', '仇外心理；排外'],
+      ['yen', 'n.', '渴望；热望'],
+      ['zephyr', 'n.', '和风；微风'],
+      ['acrimonious', 'adj.', '尖刻的；激烈的'],
+      ['bucolic', 'adj.', '乡村风光的；田园的'],
+      ['clandestine', 'adj.', '秘密的；暗中进行的'],
+      ['deleterious', 'adj.', '有害的；有毒的'],
+      ['enervate', 'v.', '使衰弱；使失去活力'],
+      ['fatuous', 'adj.', '愚蠢的；昏庸的'],
+      ['gregariousness', 'n.', '群居性；合群'],
+      ['hapless', 'adj.', '倒霉的；不幸的'],
+      ['immutable', 'adj.', '不可改变的；永恒的'],
+      ['jocular', 'adj.', '诙谐的；爱开玩笑的'],
+      ['kaleidoscopic', 'adj.', '千变万化的；五彩缤纷的'],
+      ['lugubrious', 'adj.', '悲哀的；阴郁的'],
+      ['myriad', 'n.', '无数；极大数量'],
+      ['nonchalant', 'adj.', '漠不关心的；若无其事的'],
+      ['obsequious', 'adj.', '谄媚的；奴颜婢膝的'],
+      ['pernicious', 'adj.', '有害的；恶性的']
+    ];
+
+    // Group 1 & Group 2 (first 100 words) stay in code; JSON words for List 01 & List 02
+    // attach right after word 100 so they start at Group 3 (Words 101 - 150).
+    function mergeHeadWithExternal(headEntries, _unusedFallback, externalEntries) {
+      const head = headEntries.slice(0, BUILTIN_HEAD_COUNT);
+      const ext = Array.isArray(externalEntries) && externalEntries.length > 0
+        ? externalEntries
+        : [];
+      const merged = [...head, ...ext];
+      return merged.map((item, idx) => sanitizeWordEntry(item, idx)).filter(Boolean);
+    }
+
+    const VOCABULARY_LISTS = [
+      {
+        id: 'list_01',
+        sliderLabel: 'List 01'
+      },
+      {
+        id: 'list_02',
+        sliderLabel: 'List 02'
+      },
+      {
+        id: 'list_03',
+        sliderLabel: 'List 03'
+      },
+      {
+        id: 'list_04',
+        sliderLabel: 'List 04'
+      }
+    ];
+
+    function getListByIndex(index) {
+      const safeIdx = Math.max(0, Math.min(VOCABULARY_LISTS.length - 1, Number(index) || 0));
+      const baseList = VOCABULARY_LISTS[safeIdx];
+      let entries = [];
+
+      if (safeIdx === 0 || safeIdx === 1) {
+        const defaultHead = safeIdx === 0 ? BASE_LIST_01_HEAD : BASE_LIST_02_HEAD;
+        const extTail = Array.isArray(externalListsCache[safeIdx]) ? externalListsCache[safeIdx] : [];
+        entries = mergeHeadWithExternal(defaultHead, defaultHead, extTail);
+      } else if (Array.isArray(externalListsCache[safeIdx]) && externalListsCache[safeIdx].length > 0) {
+        entries = externalListsCache[safeIdx].map((item, idx) => sanitizeWordEntry(item, idx)).filter(Boolean);
+      } else {
+        const fallbackEntries = safeIdx === 2 ? BASE_LIST_03_ENTRIES : BASE_LIST_04_ENTRIES;
+        entries = fallbackEntries.map((item, idx) => sanitizeWordEntry(item, idx)).filter(Boolean);
+      }
+
+      return {
+        ...baseList,
+        words: buildListWords(baseList.id, entries)
+      };
+    }
+
+    function getListWords(listObj) {
+      return Array.isArray(listObj.words) ? listObj.words : [];
+    }
+
+    async function loadExternalVocabularyJson() {
+      try {
+        const res = await fetch(`${EXTERNAL_DATA_URL}?t=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) {
+          throw new Error(`HTTP ${res.status}`);
+        }
+        const raw = await res.json();
+        const lists = Array.isArray(raw) ? raw : (raw && Array.isArray(raw.lists) ? raw.lists : null);
+        if (!lists || lists.length === 0) {
+          throw new Error('Invalid vocab_lists_data.json structure');
+        }
+
+        externalListsCache = [0, 1, 2, 3].map((idx) =>
+          Array.isArray(lists[idx]) ? lists[idx].map((item, i) => sanitizeWordEntry(item, i)).filter(Boolean) : []
+        );
+        reconcileAllListsWithCurrentData();
+        saveState(appState);
+        renderAll();
+      } catch (err) {
+        reconcileAllListsWithCurrentData();
+        renderAll();
+        const storageEl = document.getElementById('storageSummary');
+        if (storageEl) {
+          storageEl.innerHTML = '<span>LocalStorage synced · External JSON not loaded (run via local server)</span>';
+        }
+      }
+    }
+
+    function reconcileAllListsWithCurrentData() {
+      VOCABULARY_LISTS.forEach((lst, idx) => {
+        const resolvedList = getListByIndex(idx);
+        const allWords = getListWords(resolvedList);
+        const validIds = new Set(allWords.map((w) => w.id));
+        const lp = appState.listProgressMap[lst.id];
+        if (!lp) return;
+
+        lp.masteredIds = Array.from(new Set((lp.masteredIds || []).filter((id) => validIds.has(id))));
+        const games = getGameSlicesForList(resolvedList);
+        lp.activeGameIndex = Math.max(0, Math.min(games.length - 1, lp.activeGameIndex || 0));
+        const activeGame = games[lp.activeGameIndex] || games[0];
+        const activeGameIdSet = new Set((activeGame ? activeGame.words : []).map((w) => w.id));
+        const validRoundIds = Array.from(
+          new Set((lp.currentRoundWordIds || []).filter((id) => activeGameIdSet.has(id)))
+        ).slice(0, WORDS_PER_ROUND);
+
+        if (validRoundIds.length === 0 && activeGame && activeGame.words.length > 0) {
+          lp.currentRoundWordIds = pickRoundWordIds(
+            activeGame.words,
+            lp.selectedGroup,
+            lp.masteredIds,
+            lp.priorityReviewMap,
+            lp.roundNumber
+          );
+        } else {
+          lp.currentRoundWordIds = validRoundIds;
+        }
+      });
+    }
+
+    function getGameSlicesForList(listObj) {
+      const allWords = getListWords(listObj);
+      const games = [];
+      const totalGames = allWords.length > 0 ? Math.ceil(allWords.length / WORDS_PER_GAME_CARD) : 1;
+
+      for (let i = 0; i < totalGames; i++) {
+        const start = i * WORDS_PER_GAME_CARD;
+        const end = Math.min(allWords.length, start + WORDS_PER_GAME_CARD);
+        const sliceWords = allWords.slice(start, end);
+        const startWordNum = sliceWords.length > 0 ? start + 1 : 0;
+        const endWordNum = sliceWords.length > 0 ? start + sliceWords.length : 0;
+        const rangeLabel = `Words ${startWordNum} – ${endWordNum}`;
+        const sliceGroups = Array.from(new Set(sliceWords.map((w) => w.group)));
+
+        games.push({
+          index: i,
+          title: `Group ${String(i + 1).padStart(2, '0')}`,
+          words: sliceWords,
+          groups: sliceGroups,
+          rangeLabel,
+          groupSpanLabel: rangeLabel
+        });
+      }
+      return games;
+    }
+
+    function createEmptyListProgress(listObj) {
+      const games = getGameSlicesForList(listObj);
+      const firstGameWords = games[0] ? games[0].words : getListWords(listObj);
+      return {
+        masteredIds: [],
+        priorityReviewMap: {},
+        roundNumber: 1,
+        selectedGroup: 'ALL',
+        activeGameIndex: 0,
+        currentRoundWordIds: pickRoundWordIds(firstGameWords, 'ALL', [], {}),
+        history: []
+      };
+    }
+
+    function createDefaultState() {
+      const listProgressMap = {};
+      VOCABULARY_LISTS.forEach((lst, idx) => {
+        listProgressMap[lst.id] = createEmptyListProgress(getListByIndex(idx));
+      });
+      return {
+        activeListIndex: 0,
+        listProgressMap
+      };
+    }
+
+    function getActiveList() {
+      return getListByIndex(appState.activeListIndex);
+    }
+
+    function getActiveListProgress() {
+      const activeList = getActiveList();
+      if (!appState.listProgressMap[activeList.id]) {
+        appState.listProgressMap[activeList.id] = createEmptyListProgress(activeList);
+      }
+      return appState.listProgressMap[activeList.id];
+    }
+
+    function pickRoundWordIds(wordsPool, groupFilter, masteredIds, priorityReviewMap = {}, targetRound = 1) {
+      const masteredSet = new Set(masteredIds);
+      const filteredPool = groupFilter === 'ALL'
+        ? [...wordsPool]
+        : wordsPool.filter((w) => w.group === groupFilter);
+
+      const sourcePool = filteredPool.length > 0 ? filteredPool : [...wordsPool];
+      const poolById = new Map(sourcePool.map((w) => [w.id, w]));
+
+      const duePriorityWords = shuffleArray(
+        Object.entries(priorityReviewMap || {})
+          .filter(([wordId, dueRound]) => {
+            if (!poolById.has(wordId) || masteredSet.has(wordId)) return false;
+            return Number(dueRound) <= targetRound;
+          })
+          .map(([wordId]) => poolById.get(wordId))
+          .filter(Boolean)
+      );
+
+      const priorityIdSet = new Set(duePriorityWords.map((w) => w.id));
+      const otherUnmastered = shuffleArray(
+        sourcePool.filter((w) => !masteredSet.has(w.id) && !priorityIdSet.has(w.id))
+      );
+      const mastered = shuffleArray(
+        sourcePool.filter((w) => masteredSet.has(w.id) && !priorityIdSet.has(w.id))
+      );
+
+      const combined = [...duePriorityWords, ...otherUnmastered, ...mastered];
+      const roundIds = combined.slice(0, Math.min(WORDS_PER_ROUND, combined.length)).map((w) => w.id);
+      if (roundIds.length > 1 && duePriorityWords.length > 0) {
+        const dueIdSet = new Set(duePriorityWords.map((w) => w.id));
+        if (dueIdSet.has(roundIds[0])) {
+          const nonDueIndex = roundIds.findIndex((id, idx) => idx > 0 && !dueIdSet.has(id));
+          if (nonDueIndex > 0) {
+            const temp = roundIds[0];
+            roundIds[0] = roundIds[nonDueIndex];
+            roundIds[nonDueIndex] = temp;
+          }
+        }
+      }
+      return roundIds;
+    }
+
+    function shuffleArray(items) {
+      const arr = [...items];
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    function loadState() {
+      const fallback = createDefaultState();
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          saveState(fallback);
+          return fallback;
+        }
+        const parsed = JSON.parse(raw);
+        const activeListIndex = Number.isInteger(parsed.activeListIndex) &&
+          parsed.activeListIndex >= 0 &&
+          parsed.activeListIndex < VOCABULARY_LISTS.length
+          ? parsed.activeListIndex
+          : 0;
+
+        const nextMap = {};
+        VOCABULARY_LISTS.forEach((lst, idx) => {
+          const resolvedList = getListByIndex(idx);
+          const allWords = getListWords(resolvedList);
+          const validIds = new Set(allWords.map((w) => w.id));
+          const validGroups = new Set(getGameSlicesForList(resolvedList).flatMap((g) => g.groups));
+          const savedItem = parsed.listProgressMap && parsed.listProgressMap[lst.id];
+
+          if (!savedItem) {
+            nextMap[lst.id] = createEmptyListProgress(resolvedList);
+            return;
+          }
+
+          const masteredIds = Array.isArray(savedItem.masteredIds)
+            ? savedItem.masteredIds.filter((id) => validIds.has(id))
+            : [];
+          const rawPriorityMap = savedItem.priorityReviewMap && typeof savedItem.priorityReviewMap === 'object'
+            ? savedItem.priorityReviewMap
+            : {};
+          const priorityReviewMap = {};
+          Object.entries(rawPriorityMap).forEach(([id, dueRound]) => {
+            if (validIds.has(id) && Number.isFinite(Number(dueRound))) {
+              priorityReviewMap[id] = Number(dueRound);
+            }
+          });
+          const selectedGroup = typeof savedItem.selectedGroup === 'string' && validGroups.has(savedItem.selectedGroup)
+            ? savedItem.selectedGroup
+            : 'ALL';
+          const roundNumber = Number.isInteger(savedItem.roundNumber) && savedItem.roundNumber >= 1
+            ? savedItem.roundNumber
+            : 1;
+          const games = getGameSlicesForList(resolvedList);
+          const gamesCount = games.length;
+          const activeGameIndex = Number.isInteger(savedItem.activeGameIndex) &&
+            savedItem.activeGameIndex >= 0 &&
+            savedItem.activeGameIndex < gamesCount
+            ? savedItem.activeGameIndex
+            : 0;
+          const activeGame = games[activeGameIndex] || games[0];
+          const activeGameIdSet = new Set((activeGame ? activeGame.words : []).map((w) => w.id));
+          const filteredRoundIds = Array.isArray(savedItem.currentRoundWordIds)
+            ? savedItem.currentRoundWordIds.filter((id) => activeGameIdSet.has(id)).slice(0, WORDS_PER_ROUND)
+            : [];
+          const expectedRoundSize = Math.min(WORDS_PER_ROUND, activeGame ? activeGame.words.length : 0);
+          const currentRoundWordIds = filteredRoundIds.length === expectedRoundSize && expectedRoundSize > 0
+            ? filteredRoundIds
+            : pickRoundWordIds(activeGame ? activeGame.words : allWords, selectedGroup, masteredIds, priorityReviewMap, roundNumber);
+          const history = Array.isArray(savedItem.history) ? savedItem.history : [];
+
+          nextMap[lst.id] = {
+            masteredIds,
+            priorityReviewMap,
+            roundNumber,
+            selectedGroup,
+            activeGameIndex,
+            currentRoundWordIds,
+            history
+          };
+        });
+
+        return {
+          activeListIndex,
+          listProgressMap: nextMap
+        };
+      } catch (err) {
+        console.error('Failed to read localStorage state:', err);
+        return fallback;
+      }
+    }
+
+    function saveState(nextState) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(nextState));
+      } catch (err) {
+        console.error('Failed to save state to localStorage:', err);
+        showFeedback('Could not write to localStorage in this browser context.', 'warning', false);
+      }
+    }
+
+    let appState = loadState();
+    let modalViewMode = 'preview';
+    let lastCompletedMoves = 0;
+    let lastMissedWordIds = [];
+    let matchDeck = [];
+    let selectedCardUid = null;
+    let newlyMatchedCardUids = new Set();
+    let mismatchedCardUids = new Set();
+    let missedRoundWordIds = new Set();
+    let matchMovesCount = 0;
+    let matchLock = false;
+    let matchResetTimer = null;
+
+    function buildMatchingDeck(roundWords) {
+      const enCards = shuffleArray(
+        roundWords.map((word) => ({
+          uid: `${word.id}_en`,
+          wordId: word.id,
+          lang: 'en',
+          label: word.term,
+          matched: false
+        }))
+      );
+      const zhCards = shuffleArray(
+        roundWords.map((word) => ({
+          uid: `${word.id}_zh`,
+          wordId: word.id,
+          lang: 'zh',
+          label: word.meaning && word.meaning.trim() ? word.meaning.trim() : `${word.term}（释义待补充）`,
+          matched: false
+        }))
+      );
+
+      const orderedDeck = [];
+      const rowCount = Math.max(enCards.length / 2, zhCards.length / 2);
+      for (let row = 0; row < rowCount; row++) {
+        const leftIdx = row * 2;
+        if (enCards[leftIdx]) orderedDeck.push(enCards[leftIdx]);
+        if (enCards[leftIdx + 1]) orderedDeck.push(enCards[leftIdx + 1]);
+        if (zhCards[leftIdx]) orderedDeck.push(zhCards[leftIdx]);
+        if (zhCards[leftIdx + 1]) orderedDeck.push(zhCards[leftIdx + 1]);
+      }
+      return orderedDeck;
+    }
+
+    function startMatchingGame() {
+      const activeList = getActiveList();
+      const listProgress = getActiveListProgress();
+      const allListWords = getListWords(activeList);
+      const wordMap = new Map(allListWords.map((w) => [w.id, w]));
+      const roundWords = listProgress.currentRoundWordIds
+        .map((id) => wordMap.get(id))
+        .filter(Boolean);
+
+      if (matchResetTimer) {
+        clearTimeout(matchResetTimer);
+        matchResetTimer = null;
+      }
+
+      modalViewMode = 'matching';
+      lastMissedWordIds = [];
+      matchDeck = buildMatchingDeck(roundWords);
+      selectedCardUid = null;
+      newlyMatchedCardUids = new Set();
+      mismatchedCardUids = new Set();
+      missedRoundWordIds = new Set();
+      matchMovesCount = 0;
+      matchLock = false;
+      hideFeedbackBanner();
+      renderAll();
+    }
+
+    function leaveTwoPairsForTest() {
+      if (modalViewMode !== 'matching' || !Array.isArray(matchDeck) || matchDeck.length === 0) return;
+
+      if (matchResetTimer) {
+        clearTimeout(matchResetTimer);
+        matchResetTimer = null;
+      }
+
+      const uniqueWordIds = Array.from(new Set(matchDeck.map((c) => c.wordId)));
+      const keepWordIds = new Set(uniqueWordIds.slice(0, 2));
+
+      matchDeck.forEach((card) => {
+        card.matched = !keepWordIds.has(card.wordId);
+      });
+
+      selectedCardUid = null;
+      newlyMatchedCardUids.clear();
+      mismatchedCardUids.clear();
+      matchLock = false;
+      renderAll();
+    }
+
+    function handleModalPrimaryAction() {
+      if (modalViewMode === 'result') {
+        returnToReviewFromResult();
+      } else {
+        startMatchingGame();
+      }
+    }
+
+    function returnToReviewFromResult() {
+      modalViewMode = 'preview';
+      lastMissedWordIds = [];
+      matchDeck = [];
+      selectedCardUid = null;
+      newlyMatchedCardUids.clear();
+      mismatchedCardUids.clear();
+      missedRoundWordIds.clear();
+      matchMovesCount = 0;
+      matchLock = false;
+      renderAll();
+    }
+
+    function handleMatchCardClick(uid) {
+      if (matchLock || modalViewMode !== 'matching') return;
+
+      const clickedCard = matchDeck.find((c) => c.uid === uid);
+      if (!clickedCard || clickedCard.matched) return;
+
+      if (selectedCardUid === uid) {
+        selectedCardUid = null;
+        renderAll();
+        return;
+      }
+
+      if (!selectedCardUid) {
+        selectedCardUid = uid;
+        renderAll();
+        return;
+      }
+
+      const firstCard = matchDeck.find((c) => c.uid === selectedCardUid);
+      if (!firstCard || firstCard.matched) {
+        selectedCardUid = uid;
+        renderAll();
+        return;
+      }
+
+      matchMovesCount += 1;
+
+      if (firstCard.wordId === clickedCard.wordId && firstCard.lang !== clickedCard.lang) {
+        newlyMatchedCardUids = new Set([firstCard.uid, clickedCard.uid]);
+        selectedCardUid = null;
+        mismatchedCardUids.clear();
+        matchLock = true;
+        renderAll();
+
+        matchResetTimer = setTimeout(() => {
+          firstCard.matched = true;
+          clickedCard.matched = true;
+          newlyMatchedCardUids.clear();
+          matchLock = false;
+          matchResetTimer = null;
+
+          const remaining = matchDeck.filter((c) => !c.matched).length;
+          renderAll();
+
+          if (remaining === 0) {
+            const finalMoves = matchMovesCount;
+            const recordedMissedIds = Array.from(missedRoundWordIds);
+            completeCurrentRound(recordedMissedIds);
+            lastCompletedMoves = finalMoves;
+            lastMissedWordIds = recordedMissedIds;
+            modalViewMode = 'result';
+            hideFeedbackBanner();
+            renderAll();
+          }
+        }, 260);
+      } else {
+        if (firstCard.wordId) missedRoundWordIds.add(firstCard.wordId);
+        if (clickedCard.wordId) missedRoundWordIds.add(clickedCard.wordId);
+        mismatchedCardUids = new Set([firstCard.uid, clickedCard.uid]);
+        selectedCardUid = null;
+        matchLock = true;
+        renderAll();
+
+        matchResetTimer = setTimeout(() => {
+          mismatchedCardUids.clear();
+          matchLock = false;
+          matchResetTimer = null;
+          renderAll();
+        }, 420);
+      }
+    }
+
+    function selectVocabularyList(index) {
+      const clamped = Math.max(0, Math.min(VOCABULARY_LISTS.length - 1, Number(index) || 0));
+      if (appState.activeListIndex === clamped) {
+        updateSliderVisual(clamped);
+        return;
+      }
+      appState.activeListIndex = clamped;
+      reconcileAllListsWithCurrentData();
+      saveState(appState);
+      hideFeedbackBanner();
+      renderAll();
+    }
+
+    function updateSliderVisual(activeIndex) {
+      const thumb = document.getElementById('vocabSliderThumb');
+      const tabs = document.querySelectorAll('#vocabGroupSlider [data-list-index]');
+      if (thumb) {
+        thumb.style.transform = `translateX(${activeIndex * 100}%)`;
+      }
+      tabs.forEach((tab) => {
+        const idx = Number(tab.getAttribute('data-list-index'));
+        const isSelected = idx === activeIndex;
+        tab.setAttribute('aria-selected', String(isSelected));
+        tab.classList.toggle('text-white', isSelected);
+        tab.classList.toggle('text-[var(--text-muted)]', !isSelected);
+      });
+    }
+
+    function initSliderDragSupport() {
+      const slider = document.getElementById('vocabGroupSlider');
+      if (!slider) return;
+
+      let isPointerDown = false;
+      let startX = 0;
+
+      const indexFromClientX = (clientX) => {
+        const rect = slider.getBoundingClientRect();
+        if (!rect.width) return appState.activeListIndex;
+        const ratio = Math.max(0, Math.min(0.9999, (clientX - rect.left) / rect.width));
+        return Math.floor(ratio * VOCABULARY_LISTS.length);
+      };
+
+      slider.addEventListener('pointerdown', (e) => {
+        if (e.button !== undefined && e.button !== 0 && e.pointerType === 'mouse') return;
+        isPointerDown = true;
+        startX = e.clientX;
+      });
+
+      slider.addEventListener('pointermove', (e) => {
+        if (!isPointerDown) return;
+        if (Math.abs(e.clientX - startX) > 6) {
+          const hoveredIdx = indexFromClientX(e.clientX);
+          updateSliderVisual(hoveredIdx);
+        }
+      });
+
+      const finishPointer = (e) => {
+        if (!isPointerDown) return;
+        isPointerDown = false;
+        if (Math.abs(e.clientX - startX) > 8) {
+          const targetIdx = indexFromClientX(e.clientX);
+          selectVocabularyList(targetIdx);
+        } else {
+          updateSliderVisual(appState.activeListIndex);
+        }
+      };
+
+      slider.addEventListener('pointerup', finishPointer);
+      slider.addEventListener('pointercancel', () => {
+        isPointerDown = false;
+        updateSliderVisual(appState.activeListIndex);
+      });
+    }
+
+    function renderAll() {
+      document.title = APP_TITLE;
+      const pageTitleEl = document.getElementById('pageTitle');
+      if (pageTitleEl) pageTitleEl.textContent = APP_TITLE;
+      const mainTitleEl = document.getElementById('mainAppTitle');
+      if (mainTitleEl) mainTitleEl.textContent = APP_TITLE;
+
+      const activeList = getActiveList();
+      const listProgress = getActiveListProgress();
+      const allListWords = getListWords(activeList);
+      const games = getGameSlicesForList(activeList);
+      const activeGame = games[listProgress.activeGameIndex] || games[0];
+      const masteredSet = new Set(listProgress.masteredIds);
+
+      updateSliderVisual(appState.activeListIndex);
+
+      const drawingSourceLabelEl = document.getElementById('drawingSourceLabel');
+      if (drawingSourceLabelEl) {
+        if (appState.activeListIndex === 0 || appState.activeListIndex === 2) {
+          drawingSourceLabelEl.textContent = 'CET-4';
+        } else {
+          drawingSourceLabelEl.textContent = 'CET-6';
+        }
+      }
+
+      document.getElementById('poolSizeSpan').textContent = String(allListWords.length);
+      document.getElementById('roundsCompletedCount').textContent = `Rounds completed: ${listProgress.history.length}`;
+
+      renderGameCardsGrid(games, masteredSet);
+
+      const gameWordIdSet = new Set(activeGame.words.map((w) => w.id));
+      const gameMasteredCount = Array.from(masteredSet).filter((id) => gameWordIdSet.has(id)).length;
+      const badgeText = `${gameMasteredCount} / ${activeGame.words.length}`;
+
+      const primaryBtn = document.getElementById('modalPrimaryBtn');
+      const secondaryBtn = document.getElementById('modalSecondaryBtn');
+      const testTwoPairsBtn = document.getElementById('testTwoPairsBtn');
+      const matchStatusEl = document.getElementById('modalMatchStatus');
+      const progressPillEl = document.getElementById('modalProgressPill');
+      const congratsOverlayEl = document.getElementById('perfectCongratsOverlay');
+
+      if (modalViewMode === 'matching') {
+        const matchedPairs = matchDeck.filter((c) => c.matched).length / 2;
+        const totalPairs = matchDeck.length / 2;
+        document.getElementById('modalTitle').textContent = 'Word Match';
+        document.getElementById('modalSubtitle').textContent =
+          'Match English on the left with Chinese on the right';
+        if (progressPillEl) {
+          progressPillEl.classList.add('hidden');
+          progressPillEl.textContent = `${matchedPairs} / ${totalPairs} pairs`;
+        }
+        if (congratsOverlayEl) congratsOverlayEl.classList.add('hidden');
+        if (secondaryBtn) secondaryBtn.classList.add('hidden');
+        if (primaryBtn) primaryBtn.classList.add('hidden');
+        if (testTwoPairsBtn) testTwoPairsBtn.classList.remove('hidden');
+        if (matchStatusEl) matchStatusEl.textContent = `Moves: ${matchMovesCount}`;
+        renderMatchingCardsGrid();
+      } else if (modalViewMode === 'result') {
+        const isAllCorrect = lastMissedWordIds.length === 0;
+        if (isAllCorrect) {
+          document.getElementById('modalTitle').textContent = 'Word Match';
+          document.getElementById('modalSubtitle').textContent =
+            'Match English on the left with Chinese on the right';
+          if (progressPillEl) progressPillEl.classList.add('hidden');
+          if (secondaryBtn) secondaryBtn.classList.add('hidden');
+          if (primaryBtn) primaryBtn.classList.add('hidden');
+          if (testTwoPairsBtn) testTwoPairsBtn.classList.add('hidden');
+          if (matchStatusEl) matchStatusEl.textContent = `Moves: ${lastCompletedMoves}`;
+          renderMatchingCardsGrid();
+          if (congratsOverlayEl) congratsOverlayEl.classList.remove('hidden');
+        } else {
+          if (congratsOverlayEl) congratsOverlayEl.classList.add('hidden');
+          document.getElementById('modalTitle').textContent = 'Words to Review';
+          document.getElementById('modalSubtitle').textContent =
+            `Nice work clearing the round! Keep an eye on ${lastMissedWordIds.length === 1 ? 'this word' : `these ${lastMissedWordIds.length} words`}:`;
+          if (progressPillEl) progressPillEl.classList.add('hidden');
+          if (secondaryBtn) secondaryBtn.classList.add('hidden');
+          if (primaryBtn) {
+            primaryBtn.classList.remove('hidden');
+            primaryBtn.textContent = 'Continue';
+          }
+          if (testTwoPairsBtn) testTwoPairsBtn.classList.add('hidden');
+          if (matchStatusEl) matchStatusEl.textContent = `Moves: ${lastCompletedMoves}`;
+          renderRoundResultView(allListWords);
+        }
+      } else {
+        modalViewMode = 'preview';
+        document.getElementById('modalTitle').textContent = 'Word Review';
+        document.getElementById('modalSubtitle').textContent =
+          'Review the words first, then start the game';
+        if (progressPillEl) {
+          progressPillEl.classList.remove('hidden');
+          progressPillEl.textContent = badgeText;
+        }
+        if (congratsOverlayEl) congratsOverlayEl.classList.add('hidden');
+        if (secondaryBtn) secondaryBtn.classList.add('hidden');
+        if (primaryBtn) {
+          primaryBtn.classList.remove('hidden');
+          primaryBtn.textContent = 'Start Matching';
+        }
+        if (testTwoPairsBtn) testTwoPairsBtn.classList.add('hidden');
+        if (matchStatusEl) matchStatusEl.textContent = '';
+        renderCurrentRoundWords(allListWords, listProgress);
+      }
+    }
+
+    function renderRoundResultView(allListWords) {
+      const grid = document.getElementById('roundWordsGrid');
+      const wordMap = new Map(allListWords.map((w) => [w.id, w]));
+      const missedWords = lastMissedWordIds
+        .map((id) => wordMap.get(id))
+        .filter(Boolean);
+
+      grid.className = 'w-full flex-1 grid grid-cols-2 sm:grid-cols-4 auto-rows-max content-start gap-2.5 sm:gap-3 md:gap-3.5 overflow-y-auto';
+      grid.innerHTML = missedWords.map((word) => `
+        <div class="w-full min-h-[84px] sm:min-h-[96px] overflow-hidden text-left rounded-xl sm:rounded-2xl p-2.5 sm:p-3 md:p-3.5 border-[1.5px] border-[var(--accent-bg)] bg-[var(--bg-card)] shadow-[0_2px_10px_rgba(125,71,84,0.08)] transition flex flex-col justify-center gap-1">
+          <div class="flex items-baseline justify-between gap-1.5 min-w-0">
+            <span class="text-sm sm:text-base md:text-[17px] font-bold text-[var(--text-primary)] truncate">${escapeHtml(word.term)}</span>
+            <span class="text-[11px] sm:text-xs italic text-[var(--text-muted)] shrink-0">${escapeHtml(word.pos)}</span>
+          </div>
+          <p class="text-xs sm:text-[13px] md:text-[13.5px] text-[var(--text-muted)] leading-snug line-clamp-2">${escapeHtml(word.meaning)}</p>
+        </div>
+      `).join('');
+    }
+
+    function renderGameCardsGrid(games, masteredSet) {
+      const grid = document.getElementById('gamesGrid');
+      grid.innerHTML = '';
+
+      games.forEach((game) => {
+        const gameWordIds = new Set(game.words.map((w) => w.id));
+        const masteredInGame = Array.from(masteredSet).filter((id) => gameWordIds.has(id)).length;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.onclick = () => openGameModal(game.index);
+        btn.className =
+          'cream-card w-full text-left rounded-2xl px-4 py-3.5 sm:px-4.5 sm:py-4 md:px-5 md:py-4 cursor-pointer focus:outline-none focus:ring-2 focus:ring-[var(--focus-ring)]';
+
+        btn.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="text-base sm:text-[17px] md:text-[18px] font-bold tracking-[-0.015em] text-[var(--text-primary)]">
+              ${escapeHtml(game.title)}
+            </h2>
+            <span class="soft-badge inline-flex items-center justify-center px-2.5 py-0.5 rounded-full text-xs font-bold tabular-nums shrink-0">
+              ${masteredInGame} / ${game.words.length}
+            </span>
+          </div>
+          <p class="mt-1.5 text-xs sm:text-[13px] md:text-[13.5px] font-medium text-[var(--text-muted)]">
+            ${escapeHtml(game.rangeLabel)}
+          </p>
+        `;
+        grid.appendChild(btn);
+      });
+    }
+
+    function renderCurrentRoundWords(allListWords, listProgress) {
+      const grid = document.getElementById('roundWordsGrid');
+      grid.className = 'w-full flex-1 grid grid-cols-2 sm:grid-cols-4 grid-rows-8 sm:grid-rows-4 gap-2.5 sm:gap-3 md:gap-3.5';
+
+      const wordMap = new Map(allListWords.map((w) => [w.id, w]));
+      const roundWords = listProgress.currentRoundWordIds
+        .map((id) => wordMap.get(id))
+        .filter(Boolean);
+
+      grid.innerHTML = '';
+
+      roundWords.forEach((word) => {
+        const card = document.createElement('div');
+        card.className =
+          'w-full h-full min-h-0 overflow-hidden text-left rounded-xl sm:rounded-2xl p-2.5 sm:p-3 md:p-3.5 border transition flex flex-col justify-center gap-1 bg-[var(--bg-card)] border-[var(--border-soft)] hover:border-[var(--border-hover)]';
+
+        card.innerHTML = `
+          <div class="flex items-baseline justify-between gap-1.5 min-w-0">
+            <span class="text-sm sm:text-base md:text-[17px] font-bold text-[var(--text-primary)] truncate">${escapeHtml(word.term)}</span>
+            <span class="text-[11px] sm:text-xs italic text-[var(--text-muted)] shrink-0">${escapeHtml(word.pos)}</span>
+          </div>
+          <p class="text-xs sm:text-[13px] md:text-[13.5px] text-[var(--text-muted)] leading-snug line-clamp-2">${escapeHtml(word.meaning)}</p>
+        `;
+
+        grid.appendChild(card);
+      });
+    }
+
+    function renderMatchingCardsGrid() {
+      const grid = document.getElementById('roundWordsGrid');
+      grid.className = 'w-full flex-1 grid grid-cols-4 grid-rows-8 gap-1.5 sm:gap-2 md:gap-2.5';
+      grid.innerHTML = '';
+
+      matchDeck.forEach((card) => {
+        const isSelected = selectedCardUid === card.uid;
+        const isNewlyMatched = newlyMatchedCardUids.has(card.uid);
+        const isMismatched = mismatchedCardUids.has(card.uid);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.disabled = card.matched || isNewlyMatched;
+        btn.onclick = () => handleMatchCardClick(card.uid);
+
+        let stateClasses = 'bg-[var(--bg-card)] border-[var(--border-soft)] hover:border-[var(--border-hover)] text-[var(--text-primary)]';
+        if (card.matched) {
+          stateClasses = 'invisible opacity-0 pointer-events-none border-transparent bg-transparent';
+        } else if (isNewlyMatched) {
+          stateClasses = 'bg-[var(--bg-subtle)] border-[var(--border-soft)] text-[var(--text-muted)] animate-match-vanish';
+        } else if (isMismatched) {
+          stateClasses = 'bg-[#F7E8D8] border-[#C97A42] text-[#633E1B] animate-match-shake';
+        } else if (isSelected) {
+          stateClasses = 'bg-[var(--accent-bg)] border-[var(--accent-border)] text-white shadow-sm';
+        }
+
+        btn.className = [
+          'w-full h-full min-h-0 overflow-hidden rounded-lg sm:rounded-xl px-2 py-1 sm:px-2.5 sm:py-1.5 border transition-all duration-150 cursor-pointer flex items-center justify-center text-center select-none',
+          stateClasses
+        ].join(' ');
+
+        const textClass = card.lang === 'en'
+          ? 'text-xs sm:text-sm md:text-[15px] font-bold tracking-[-0.01em] truncate'
+          : 'text-[11px] sm:text-xs md:text-[13px] font-medium leading-tight line-clamp-2';
+
+        btn.innerHTML = `<span class="${textClass}">${escapeHtml(card.label)}</span>`;
+        grid.appendChild(btn);
+      });
+    }
+
+    function completeCurrentRound(missedIds = []) {
+      const activeList = getActiveList();
+      const listProgress = getActiveListProgress();
+      const allListWords = getListWords(activeList);
+      const games = getGameSlicesForList(activeList);
+      const activeGame = games[listProgress.activeGameIndex] || games[0];
+      const wordMap = new Map(allListWords.map((w) => [w.id, w]));
+      const activeGameWordMap = new Map((activeGame ? activeGame.words : []).map((w) => [w.id, w]));
+
+      const uniqueRoundWordIds = Array.from(new Set(listProgress.currentRoundWordIds || []));
+      const roundWords = uniqueRoundWordIds
+        .map((id) => activeGameWordMap.get(id) || wordMap.get(id))
+        .filter(Boolean);
+
+      const missedSet = new Set(Array.isArray(missedIds) ? missedIds : []);
+      const masteredSet = new Set(listProgress.masteredIds);
+      let newlyMasteredCount = 0;
+
+      roundWords.forEach((w) => {
+        if (missedSet.has(w.id)) {
+          masteredSet.delete(w.id);
+        } else {
+          if (!masteredSet.has(w.id)) {
+            newlyMasteredCount += 1;
+          }
+          masteredSet.add(w.id);
+        }
+      });
+      listProgress.masteredIds = Array.from(masteredSet);
+
+      const nextRoundNum = listProgress.roundNumber + 1;
+      const nextPriorityMap = { ...(listProgress.priorityReviewMap || {}) };
+
+      Object.keys(nextPriorityMap).forEach((wordId) => {
+        if (masteredSet.has(wordId)) {
+          delete nextPriorityMap[wordId];
+        }
+      });
+
+      const missedList = Array.from(missedSet).filter((wordId) => wordMap.has(wordId) || activeGameWordMap.has(wordId));
+      const shuffledMissed = shuffleArray(missedList);
+
+      const scheduledRoundCounts = new Map();
+      Object.entries(nextPriorityMap).forEach(([id, dueRound]) => {
+        if (id === 'undefined' || missedSet.has(id)) return;
+        const r = Number(dueRound);
+        if (r === nextRoundNum + 1 || r === nextRoundNum + 2) {
+          scheduledRoundCounts.set(r, (scheduledRoundCounts.get(r) || 0) + 1);
+        }
+      });
+
+      shuffledMissed.forEach((wordId, idx) => {
+        const existingDue = Number(nextPriorityMap[wordId]);
+        const minAllowedRound = Number.isFinite(existingDue)
+          ? Math.max(nextRoundNum + 1, existingDue)
+          : nextRoundNum + 1;
+
+        const preferredOffset = idx % 2 === 0 ? 1 : 2;
+        const candidateRounds = [nextRoundNum + preferredOffset, nextRoundNum + (preferredOffset === 1 ? 2 : 1)]
+          .filter((r) => r >= minAllowedRound);
+
+        let chosenRound = minAllowedRound;
+        if (candidateRounds.length > 0) {
+          candidateRounds.sort((a, b) => {
+            const countDiff = (scheduledRoundCounts.get(a) || 0) - (scheduledRoundCounts.get(b) || 0);
+            if (countDiff !== 0) return countDiff;
+            return a === nextRoundNum + preferredOffset ? -1 : 1;
+          });
+          chosenRound = candidateRounds[0];
+        }
+
+        nextPriorityMap[wordId] = chosenRound;
+        scheduledRoundCounts.set(chosenRound, (scheduledRoundCounts.get(chosenRound) || 0) + 1);
+      });
+      listProgress.priorityReviewMap = nextPriorityMap;
+
+      const groupWordIds = new Set((activeGame ? activeGame.words : []).map((w) => w.id));
+      const allGroupWordsMastered = activeGame &&
+        activeGame.words.length > 0 &&
+        activeGame.words.every((w) => masteredSet.has(w.id));
+      if (allGroupWordsMastered) {
+        listProgress.masteredIds = listProgress.masteredIds.filter((id) => !groupWordIds.has(id));
+        groupWordIds.forEach((id) => {
+          delete listProgress.priorityReviewMap[id];
+        });
+      }
+
+      const now = new Date();
+      const timeLabel = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      const currentMasteredSet = new Set(listProgress.masteredIds);
+
+      listProgress.history.unshift({
+        roundNumber: listProgress.roundNumber,
+        groupLabel: listProgress.selectedGroup === 'ALL' ? activeGame.rangeLabel : listProgress.selectedGroup,
+        wordsPreview: roundWords.map((w) => w.term).join(', '),
+        newlyMasteredInRound: newlyMasteredCount,
+        masteredInRound: roundWords.filter((w) => currentMasteredSet.has(w.id)).length,
+        totalInRound: roundWords.length,
+        timestamp: timeLabel
+      });
+
+      listProgress.roundNumber = nextRoundNum;
+      listProgress.currentRoundWordIds = pickRoundWordIds(
+        activeGame.words,
+        listProgress.selectedGroup,
+        listProgress.masteredIds,
+        listProgress.priorityReviewMap,
+        listProgress.roundNumber
+      );
+
+      saveState(appState);
+      renderAll();
+    }
+
+    function showFeedback(message, tone) {
+      const banner = document.getElementById('feedbackBanner');
+      const textEl = document.getElementById('feedbackText');
+      if (!banner || !textEl) return;
+
+      banner.className = 'mx-4 sm:mx-6 md:mx-7 mt-2.5 px-3.5 py-2 rounded-2xl text-xs font-medium border flex items-center justify-between gap-3 shrink-0';
+      if (tone === 'success') {
+        banner.classList.add('bg-[var(--accent-soft-bg)]', 'border-[var(--accent-soft-border)]', 'text-[var(--accent-soft-text)]');
+      } else if (tone === 'warning') {
+        banner.classList.add('bg-[#F7E8D8]', 'border-[#DFBA94]', 'text-[#633E1B]');
+      } else {
+        banner.classList.add('bg-[var(--bg-card)]', 'border-[var(--border-soft)]', 'text-[var(--text-primary)]');
+      }
+
+      textEl.textContent = message;
+    }
+
+    function hideFeedbackBanner() {
+      const banner = document.getElementById('feedbackBanner');
+      if (!banner) return;
+      banner.classList.add('hidden');
+      banner.classList.remove('flex');
+    }
+
+    function openGameModal(gameIndex = 0) {
+      const activeList = getActiveList();
+      const listProgress = getActiveListProgress();
+      const games = getGameSlicesForList(activeList);
+      const nextGameIdx = Math.max(0, Math.min(games.length - 1, Number(gameIndex) || 0));
+      const targetGame = games[nextGameIdx] || games[0];
+      const targetGameIdSet = new Set((targetGame ? targetGame.words : []).map((w) => w.id));
+      const hasInvalidOrCrossGroupWord =
+        !Array.isArray(listProgress.currentRoundWordIds) ||
+        listProgress.currentRoundWordIds.length === 0 ||
+        listProgress.currentRoundWordIds.some((id) => !targetGameIdSet.has(id));
+
+      if (listProgress.activeGameIndex !== nextGameIdx || hasInvalidOrCrossGroupWord) {
+        listProgress.activeGameIndex = nextGameIdx;
+        listProgress.selectedGroup = 'ALL';
+        listProgress.currentRoundWordIds = pickRoundWordIds(
+          targetGame.words,
+          'ALL',
+          listProgress.masteredIds,
+          listProgress.priorityReviewMap,
+          listProgress.roundNumber
+        );
+        saveState(appState);
+      }
+
+      if (matchResetTimer) {
+        clearTimeout(matchResetTimer);
+        matchResetTimer = null;
+      }
+      modalViewMode = 'preview';
+      lastMissedWordIds = [];
+      matchDeck = [];
+      selectedCardUid = null;
+      newlyMatchedCardUids = new Set();
+      mismatchedCardUids = new Set();
+      missedRoundWordIds = new Set();
+      matchMovesCount = 0;
+      matchLock = false;
+
+      hideFeedbackBanner();
+      const modal = document.getElementById('gameModal');
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      renderAll();
+    }
+
+    function closeGameModal() {
+      if (matchResetTimer) {
+        clearTimeout(matchResetTimer);
+        matchResetTimer = null;
+      }
+      modalViewMode = 'preview';
+      lastMissedWordIds = [];
+      matchDeck = [];
+      selectedCardUid = null;
+      newlyMatchedCardUids = new Set();
+      mismatchedCardUids = new Set();
+      missedRoundWordIds = new Set();
+      matchMovesCount = 0;
+      matchLock = false;
+
+      const modal = document.getElementById('gameModal');
+      modal.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeGameModal();
+      }
+    });
+
+    document.getElementById('gameModal').addEventListener('click', (e) => {
+      if (e.target === e.currentTarget) {
+        closeGameModal();
+      }
+    });
+
+    initSliderDragSupport();
+    renderAll();
+    loadExternalVocabularyJson();
+  </script>
+</body>
+</html>
